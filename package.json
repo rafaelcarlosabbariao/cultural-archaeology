@@ -5,5 +5,8 @@
   "description": "WhatTheFad? (ex-sincewhen) Phase 2 — Netlify Functions deps only. The site itself is buildless vanilla HTML/JS.",
   "dependencies": {
     "google-trends-api": "^4.9.2"
+  },
+  "devDependencies": {
+    "obra-icons-react": "^1.24.0"
   }
 }

@@ -20,7 +20,7 @@ The output is adversarial to the sign, not sympathetic to it. A flattering read 
 
 | Surface | Path | What it does |
 |---|---|---|
-| **Analyst view** | `index.html` | Full excavation: adoption timeline, diffusion graph (Sankey / timeline / influence matrix), cellular-automata spread simulation, five-lens disciplinary report |
+| **Analyst view** | `index.html` | Full excavation: adoption timeline, diffusion graph (Sankey / timeline / influence matrix), cellular-automata spread simulation, five-lens disciplinary report. The landing menu (top-left) opens **Live** first: what is trending now, every card a question |
 | **Dispatch** | `dispatch.html` | The same analysis re-rendered as a readable editorial brief — copy-linkable, printable, exportable as Markdown |
 | **Simulator** | `cultural-simulator.html` | Standalone CA diffusion sandbox |
 | **Positioning Audit** | `audit/` | Evidence-first brand-positioning pipeline (v0.1): excavate → trace → retrodict → present, every claim bound to receipt IDs |
@@ -44,8 +44,12 @@ Browser (vanilla JS, localStorage state)
 │    wayback · fred · scholar · tiktok
 ├─ Netlify Edge Function ─ audit-analyze: streams Anthropic responses for the
 │    Positioning Audit; prompts and ANTHROPIC_API_KEY live server-side only
-└─ Supabase (Postgres) ─── shared library of past analyses, anon key + RLS
+└─ Supabase (Postgres) ─── shared library of past analyses, anon key + RLS,
+     plus pw-radar's public read views: climate_scores_live (8 domain
+     z-scores), radar_charts_recent (platforms' own charts), radar_gtrends_daily
 ```
+
+The same picture as a diagram: [`docs/media/site-diagram-2026-09.html`](docs/media/site-diagram-2026-09.html) (the Live front door, and the gate pw-radar rows must pass to reach it).
 
 Two spend models, deliberately separate:
 
@@ -71,6 +75,7 @@ The eleven function proxies pull public signals — search interest, posts, uplo
 - **Google Trends** (`google-trends-api`) intermittently gets a consent page instead of JSON.
 - **GDELT** rate-limits bursts; the client staggers calls.
 - **TikTok** currently proxies a third-party API; self-hosting plan in [`docs/tiktok-self-host-plan.md`](docs/tiktok-self-host-plan.md).
+- **pw-radar** (Live › Radar) reads the studio's own instrument through anon views. The climate scores cover every domain; the item receipts come only from platforms' own public charts (Apple, YouTube mostPopular, Google trending, Wiktionary slang), gated per source by a reviewed `radar.data_rights` row. Rows of people's writing never leave `radar.items`: [`docs/live-front-door-2026-09-10.md`](docs/live-front-door-2026-09-10.md).
 
 Failures are graceful: every proxy returns `200` with `{series: [], error}` so one dead source never blocks an excavation.
 
@@ -80,6 +85,8 @@ Two-theme system, one warm world:
 
 - **Light — parchment**: `#F0EDE2` ground, `#1A1A17` ink, olive `#4F5728` signal.
 - **Dark — espresso** (Field Record): `#1B150D` ground, cream `#F2EEE4`, verdigris `#5FA891` accent.
+
+Icons are [Obra Icons](https://icons.obra.studio) (MIT), vendored as an inline `<symbol>` sprite by `scripts/obra-sprite.mjs` from the `obra-icons-react` devDependency; the site stays buildless.
 
 Category pigments (signal / counter / platform / science / cultural) are fixed per theme and double as the chart legend everywhere — including the landing page, where the trend archive streams toward the viewer in 3D and any chip can be caught and excavated (pointer hit-testing runs per frame against each chip's projected rect, so the highlighted chip is always the one a click selects).
 
@@ -92,10 +99,11 @@ cultural-simulator.html    CA sandbox
 audit/                     positioning-audit pipeline (css/js/demo)
 stories/                   long-form report specimens
 sim/                       React UMD components for simulator views
+scripts/                   obra-sprite.mjs (icon sprite regenerator), harvest_trend_images.py
 netlify/functions/         data-source proxies (Node)
 netlify/edge-functions/    audit-analyze (Deno, streaming)
 supabase/                  schema & policies for the shared library
-docs/                      plans, media
+docs/                      plans, decision records, media (site diagram)
 ```
 
 ## Limitations

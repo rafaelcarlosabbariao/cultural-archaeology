@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WhatTheFad? — Reverse Cultural Simulation Engine</title>
+<!-- The question mark as the tab mark: olive tile, cream glyph, the same "?" as the landing cursor. -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%234F5728%22/%3E%3Cg transform=%22translate(2 2) scale(1.143)%22 fill=%22none%22 stroke=%22%23F0EDE2%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M9.5 10.5a4.5 4.5 0 1 1 6.4 4.1c-1.6.8-1.9 1.5-1.9 3.1%22 stroke-width=%222.8%22/%3E%3Ccircle cx=%2214%22 cy=%2221.8%22 r=%221.9%22 fill=%22%23F0EDE2%22 stroke=%22none%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
@@ -270,6 +272,101 @@ html, body {
 
 #landing-controls button:hover { color: var(--text); border-color: var(--text-dim); }
 
+/* Landing menu: the front door for a first visit. Top-left, opposite the
+   theme/settings pair, so the eye reads "menu" before "controls". */
+#landing-menu-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+#landing-menu-btn:hover, #landing-menu-btn[aria-expanded="true"] { color: var(--text); border-color: var(--text-dim); }
+/* First-visit cue: a signal-coloured dot until the menu has been opened once. */
+#landing-menu-btn .menu-pulse {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 0 var(--signal-soft);
+  animation: menu-pulse 2s ease-out infinite;
+}
+#landing-menu-btn.seen .menu-pulse { display: none; }
+@keyframes menu-pulse {
+  0%   { box-shadow: 0 0 0 0 var(--signal-soft); }
+  70%  { box-shadow: 0 0 0 8px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+@media (prefers-reduced-motion: reduce) { #landing-menu-btn .menu-pulse { animation: none; } }
+
+#landing-menu {
+  display: none;
+  position: absolute;
+  top: 60px;
+  left: 20px;
+  z-index: 3;
+  width: 280px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+}
+#landing-menu.open { display: block; }
+#landing-menu .lm-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  padding: 8px 10px 4px;
+}
+.lm-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  text-decoration: none;
+  font: inherit;
+}
+.lm-item:hover, .lm-item:focus-visible { background: var(--bg); outline: none; }
+.lm-item .oi { margin-top: 2px; color: var(--text-dim); }
+.lm-item:hover .oi { color: var(--signal); }
+.lm-item-title { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.lm-item-title .lm-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--signal);
+  border: 1px solid var(--signal);
+  border-radius: 3px;
+  padding: 1px 5px;
+}
+.lm-item-desc { font-size: 11px; color: var(--text-dim); margin-top: 2px; line-height: 1.4; }
+.lm-sep { height: 1px; background: var(--border); margin: 6px 4px; }
+
 /* ── APP (hidden until query) ── */
 #app { display: none; }
 #app.active { display: flex; flex-direction: column; height: 100vh; }
@@ -532,6 +629,11 @@ html, body {
 }
 
 /* ── TOP BAR ── */
+/* ── Obra icon glyphs (inline sprite after <body>; regenerate with scripts/obra-sprite.mjs) ── */
+.oi { width: 16px; height: 16px; flex: none; display: inline-block; vertical-align: -3px; pointer-events: none; }
+.oi-lg { width: 18px; height: 18px; }
+.oi-sm { width: 12px; height: 12px; vertical-align: -2px; }
+
 #top-bar {
   display: flex;
   align-items: center;
@@ -1438,7 +1540,7 @@ html, body {
   position: fixed;
   inset: 0;
   background: rgba(0,0,0,0.7);
-  z-index: 2000;
+  z-index: 3500; /* above #landing (3000): Settings opens from the landing too */
   align-items: center;
   justify-content: center;
 }
@@ -1549,7 +1651,7 @@ html, body {
   position: fixed;
   inset: 0;
   background: rgba(0,0,0,0.75);
-  z-index: 2000;
+  z-index: 3500; /* above #landing (3000): the landing menu opens these */
   align-items: center;
   justify-content: center;
   padding: 24px;
@@ -1861,19 +1963,74 @@ html, body {
 </head>
 <body>
 
+<!-- obra-icons:start — generated by scripts/obra-sprite.mjs, do not edit by hand.
+     Obra Icons, MIT, Copyright 2025 Obra Studio BV. https://icons.obra.studio -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="oi-menu" viewBox="0 0 24 24" fill="none"><g class="oi-menu"><path class="oi-line" d="M19 12H5" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-line" d="M19 7H5" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-line" d="M19 17H5" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path></g></symbol>
+  <symbol id="oi-live" viewBox="0 0 24 24" fill="none"><g class="oi-satellite"><path class="oi-vector" d="M13 7L9 3L5 7L9 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-vector" d="M17 11L21 15L17 19L13 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-box" d="M8 12L12 16L18 10L14 6L8 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-vector" d="M16 8L19 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-vector" d="M9 21C9 19.4087 8.36786 17.8826 7.24264 16.7574C6.11742 15.6321 4.5913 15 3 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></g></symbol>
+  <symbol id="oi-library" viewBox="0 0 24 24" fill="none"><g class="oi-book"><path class="oi-vector" d="M4 18.5C4 17.837 4.26339 17.2011 4.73223 16.7322C5.20107 16.2634 5.83696 16 6.5 16H19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-vector" d="M6.5 3H19V21H6.5C5.83696 21 5.20107 20.7366 4.73223 20.2678C4.26339 19.7989 4 19.163 4 18.5V5.5C4 4.83696 4.26339 4.20107 4.73223 3.73223C5.20107 3.26339 5.83696 3 6.5 3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></g></symbol>
+  <symbol id="oi-simulator" viewBox="0 0 24 24" fill="none"><g class="oi-compass"><path class="oi-ellipse" d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-fill" d="M15.5356 8.46451L13.4142 13.4143L8.46448 15.5356L10.5858 10.5858L15.5356 8.46451Z" fill="currentColor"></path></g></symbol>
+  <symbol id="oi-audit" viewBox="0 0 24 24" fill="none"><g class="oi-layers"><path class="oi-box" d="M12 3L21 8L12 13L3 8L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-box" d="M21 12L12 17L3 12" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-box" d="M21 16L12 21L3 16" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path></g></symbol>
+  <symbol id="oi-reports" viewBox="0 0 24 24" fill="none"><g class="oi-archive-box"><path class="oi-box" d="M19 8H5C4.44772 8 4 8.44772 4 9V19C4 19.5523 4.44772 20 5 20H19C19.5523 20 20 19.5523 20 19V9C20 8.44772 19.5523 8 19 8Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-line" d="M15 12H9" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-box" d="M20 4H4C3.44772 4 3 4.44772 3 5V7C3 7.55228 3.44772 8 4 8H20C20.5523 8 21 7.55228 21 7V5C21 4.44772 20.5523 4 20 4Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path></g></symbol>
+  <symbol id="oi-memory" viewBox="0 0 24 24" fill="none"><g class="oi-history"><path class="oi-vector" d="M12 7.19995L12 12.0999C12 12.3761 12.2239 12.5999 12.5 12.5999L16.8 12.5999" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path class="oi-ellipse" d="M3 12C3 7.02944 7.02944 3 12 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 4"></path><path class="oi-ellipse" d="M3 12C3 16.9706 7.02944 21 12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3" stroke="currentColor" stroke-width="1.5"></path></g></symbol>
+  <symbol id="oi-settings" viewBox="0 0 24 24" fill="none"><g class="oi-settings"><path class="oi-vector" d="M10.287 4.13982C10.719 2.33897 13.2809 2.33897 13.713 4.13982C13.9923 5.3038 15.3262 5.85632 16.3467 5.23073C17.9256 4.26286 19.7372 6.07439 18.7693 7.65331C18.1437 8.67383 18.6962 10.0077 19.8602 10.287C21.661 10.7191 21.661 13.281 19.8602 13.713C18.6962 13.9923 18.1437 15.3262 18.7693 16.3467C19.7372 17.9256 17.9256 19.7372 16.3467 18.7693C15.3262 18.1437 13.9923 18.6962 13.713 19.8602C13.2809 21.6611 10.719 21.6611 10.287 19.8602C10.0077 18.6962 8.67382 18.1437 7.65329 18.7693C6.07438 19.7372 4.26284 17.9256 5.23072 16.3467C5.8563 15.3262 5.30378 13.9923 4.13981 13.713C2.33896 13.281 2.33896 10.7191 4.13981 10.287C5.30378 10.0077 5.8563 8.67384 5.23072 7.65331C4.26284 6.07439 6.07438 4.26286 7.65329 5.23073C8.67382 5.85632 10.0077 5.3038 10.287 4.13982Z" stroke="currentColor" stroke-width="1.5"></path><path class="oi-ellipse" d="M15 12C15 12.7956 14.6839 13.5587 14.1213 14.1213C13.5587 14.6839 12.7956 15 12 15C11.2044 15 10.4413 14.6839 9.87868 14.1213C9.31607 13.5587 9 12.7956 9 12C9 11.2044 9.31607 10.4413 9.87868 9.87868C10.4413 9.31607 11.2044 9 12 9C12.7956 9 13.5587 9.31607 14.1213 9.87868C14.6839 10.4413 15 11.2044 15 12V12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></g></symbol>
+  <symbol id="oi-sun" viewBox="0 0 24 24" fill="none"><g class="oi-sun"><circle class="oi-ellipse" cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></circle><path class="oi-line" d="M12 20V21" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-line" d="M12 3V4" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-line" d="M6.34314 17.6569L5.63603 18.364" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-line" d="M18.364 5.63605L17.6569 6.34315" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-line" d="M4 12L3 12" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-line" d="M21 12L20 12" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-line" d="M6.34314 6.34314L5.63603 5.63603" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-line" d="M18.364 18.364L17.6569 17.6568" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path></g></symbol>
+  <symbol id="oi-moon" viewBox="0 0 24 24" fill="none"><g id="oi-moon[dark, night,weather]"><path class="oi-vector" d="M20 15.3463C18.8588 15.9211 17.5694 16.2448 16.2045 16.2448C11.5381 16.2448 7.75524 12.4619 7.75524 7.79556C7.75524 6.43059 8.07892 5.14121 8.6537 4C5.89349 5.3902 4.00003 8.24937 4.00003 11.5508C4.00003 16.2172 7.78288 20 12.4493 20C15.7507 20 18.6098 18.1065 20 15.3463Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path></g></symbol>
+  <symbol id="oi-close" viewBox="0 0 24 24" fill="none"><g class="oi-close"><path class="oi-line" d="M18.0001 6L6.00012 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-line" d="M6.00012 6L18.0001 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></g></symbol>
+  <symbol id="oi-external" viewBox="0 0 24 24" fill="none"><g class="oi-external-link"><path class="oi-line" d="M20 4L8.99998 15" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-incomplete-triangle" d="M14 4L20 4L20 10" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-vector" d="M18 14V19C18 19.5523 17.5523 20 17 20H4.99999C4.44771 20 3.99999 19.5523 3.99999 19V7C3.99999 6.44772 4.44771 6 4.99999 6H9.99999" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path></g></symbol>
+  <symbol id="oi-trending" viewBox="0 0 24 24" fill="none"><g class="oi-trending-up"><path class="oi-vector" d="M20.7784 7.21168L13.1969 14.7931L9.20672 10.8029L3.22139 16.7882" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-incomplete-triangle" d="M15.9903 7.21174L20.7786 7.21173L20.7786 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></g></symbol>
+  <symbol id="oi-search" viewBox="0 0 24 24" fill="none"><g class="oi-search"><path class="oi-ellipse" d="M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-line" d="M21 21L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></g></symbol>
+  <symbol id="oi-signal" viewBox="0 0 24 24" fill="none"><g class="oi-signal"><path class="oi-ellipse" d="M12 14C13.1046 14 14 13.1046 14 12C14 10.8954 13.1046 10 12 10C10.8954 10 10 10.8954 10 12C10 13.1046 10.8954 14 12 14Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-vector" d="M16.2399 7.75993C16.7978 8.31717 17.2404 8.9789 17.5423 9.70729C17.8442 10.4357 17.9997 11.2164 17.9997 12.0049C17.9997 12.7934 17.8442 13.5742 17.5423 14.3026C17.2404 15.031 16.7978 15.6927 16.2399 16.2499M7.75994 16.2399C7.20208 15.6827 6.75953 15.021 6.45758 14.2926C6.15564 13.5642 6.00022 12.7834 6.00022 11.9949C6.00022 11.2064 6.15564 10.4257 6.45758 9.69729C6.75953 8.9689 7.20208 8.30717 7.75994 7.74993M19.0699 4.92993C20.9446 6.80521 21.9978 9.34829 21.9978 11.9999C21.9978 14.6516 20.9446 17.1947 19.0699 19.0699M4.92994 19.0699C3.05523 17.1947 2.00208 14.6516 2.00208 11.9999C2.00208 9.34829 3.05523 6.80521 4.92994 4.92993" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></g></symbol>
+  <symbol id="oi-dispatch" viewBox="0 0 24 24" fill="none"><g class="oi-book-open"><path class="oi-vector" d="M12 6C12 6 13.6875 5 16.5 5C19.3125 5 21 6 21 6V19C21 19 19.3125 18 16.5 18C13.6875 18 12 19 12 19V6Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-vector" d="M3 6C3 6 4.6875 5 7.5 5C10.3125 5 12 6 12 6V19C12 19 10.3125 18 7.5 18C4.6875 18 3 19 3 19V6Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path></g></symbol>
+  <symbol id="oi-refresh" viewBox="0 0 24 24" fill="none"><g class="oi-rotate"><path class="oi-box" d="M13 10H4C3.44772 10 3 10.4477 3 11V20C3 20.5523 3.44771 21 4 21H13C13.5523 21 14 20.5523 14 20V11C14 10.4477 13.5523 10 13 10Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-vector" d="M13 5.44336L17.5 5.44336C19.7091 5.44336 21.5 7.23422 21.5 9.44336" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-vector" d="M15.9999 8.44336L12.9999 5.44336L15.9999 2.44336" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path></g></symbol>
+</svg>
+<!-- obra-icons:end -->
+
 <!-- ═══ LANDING SCREEN ═══ -->
 <div id="landing">
   <div id="landing-trendfield"></div>
+  <button id="landing-menu-btn" title="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="landing-menu">
+    <svg class="oi oi-lg"><use href="#oi-menu"/></svg><span class="menu-pulse"></span>
+  </button>
+  <nav id="landing-menu" aria-label="Site menu">
+    <div class="lm-label">New here? Start with what's moving</div>
+    <button class="lm-item" data-action="live">
+      <svg class="oi"><use href="#oi-live"/></svg>
+      <span><span class="lm-item-title">Live trends <span class="lm-tag">start here</span></span>
+      <span class="lm-item-desc">What's trending right now across Google, Reddit, YouTube, Bluesky, TikTok and the pw-radar climate. Click any card to excavate it.</span></span>
+    </button>
+    <button class="lm-item" data-action="library">
+      <svg class="oi"><use href="#oi-library"/></svg>
+      <span><span class="lm-item-title">Library</span>
+      <span class="lm-item-desc">Past excavations, shared. Open one to see a finished analysis without a key.</span></span>
+    </button>
+    <div class="lm-sep"></div>
+    <a class="lm-item" href="cultural-simulator.html">
+      <svg class="oi"><use href="#oi-simulator"/></svg>
+      <span><span class="lm-item-title">Simulator</span>
+      <span class="lm-item-desc">Cellular-automata diffusion sandbox. Illustrative, not predictive.</span></span>
+    </a>
+    <a class="lm-item" href="audit/">
+      <svg class="oi"><use href="#oi-audit"/></svg>
+      <span><span class="lm-item-title">Positioning Audit</span>
+      <span class="lm-item-desc">Evidence-first brand positioning: every claim bound to a receipt.</span></span>
+    </a>
+    <a class="lm-item" href="stories/001-onlyfans.html">
+      <svg class="oi"><use href="#oi-reports"/></svg>
+      <span><span class="lm-item-title">Reports</span>
+      <span class="lm-item-desc">Long-form specimens. №001: OnlyFans.</span></span>
+    </a>
+  </nav>
   <div id="landing-logo">WhatTheFad?</div>
   <div id="landing-tagline">Cultural archaeology. Trace any trend back to its origin.</div>
   <div id="landing-input-wrap">
     <input id="landing-input" type="text" placeholder="Why is aura-farming everywhere?" autocomplete="off">
   </div>
-  <div id="landing-hint">Press Enter to begin excavation &mdash; or catch a trend as it flies past</div>
+  <div id="landing-hint">Press Enter to begin excavation &mdash; catch a trend as it flies past &mdash; or open the menu to see what's trending now</div>
 
   <div id="landing-controls">
-    <button id="landing-theme-btn" title="Toggle light/dark mode">&#x263D;</button>
-    <button id="landing-settings-btn" title="Settings">&#x2699;</button>
+    <button id="landing-theme-btn" title="Toggle light/dark mode"><svg class="oi"><use href="#oi-moon"/></svg></button>
+    <button id="landing-settings-btn" title="Settings"><svg class="oi"><use href="#oi-settings"/></svg></button>
   </div>
 </div>
 
@@ -1899,12 +2056,12 @@ html, body {
     <button class="pb-btn" id="btn-play" title="Play">&#x25B6;</button>
     <button class="pb-btn" id="btn-step-fwd" title="Step forward">&#x23E9;</button>
   </div>
-  <button id="live-btn" title="Live trends from Google / Reddit / YouTube / Bluesky / Last.fm">&#x25CE; Live</button>
-  <button id="library-btn" title="Library of past analyses">&#x29C9; Library</button>
-  <button id="memory-btn">&#x1D5C6; Memory</button>
+  <button id="live-btn" title="Live trends from pw-radar, Google, Reddit, YouTube, Bluesky, TikTok, Last.fm"><svg class="oi"><use href="#oi-live"/></svg> Live</button>
+  <button id="library-btn" title="Library of past analyses"><svg class="oi"><use href="#oi-library"/></svg> Library</button>
+  <button id="memory-btn"><svg class="oi"><use href="#oi-memory"/></svg> Memory</button>
   <button id="dispatch-btn" title="Open this analysis as a readable dispatch">Read as dispatch &rarr;</button>
-  <button id="theme-btn" title="Toggle light/dark mode">&#x2600;</button>
-  <button id="settings-btn" title="Settings">&#x2699;</button>
+  <button id="theme-btn" title="Toggle light/dark mode"><svg class="oi"><use href="#oi-sun"/></svg></button>
+  <button id="settings-btn" title="Settings"><svg class="oi"><use href="#oi-settings"/></svg></button>
 </div>
 
 <!-- ═══ MAIN ═══ -->
@@ -2065,8 +2222,8 @@ html, body {
   <div id="live-modal">
     <div class="live-header">
       <h2>Live Trends</h2>
-      <button class="trend-refresh-btn" id="live-refresh" title="Refresh active tab">refresh</button>
-      <button class="live-close" id="live-close" title="Close">&#x2715;</button>
+      <button class="trend-refresh-btn" id="live-refresh" title="Refresh active tab"><svg class="oi"><use href="#oi-refresh"/></svg> refresh</button>
+      <button class="live-close" id="live-close" title="Close"><svg class="oi"><use href="#oi-close"/></svg></button>
     </div>
     <div class="live-tabs">
       <button class="live-tab active" data-tab="radar">Radar</button>
@@ -2097,7 +2254,7 @@ html, body {
     <div class="live-header">
       <h2>Library</h2>
       <button class="trend-refresh-btn" id="library-refresh" title="Refresh">refresh</button>
-      <button class="live-close" id="library-close" title="Close">&#x2715;</button>
+      <button class="live-close" id="library-close" title="Close"><svg class="oi"><use href="#oi-close"/></svg></button>
     </div>
     <div id="library-body"><div class="live-pane-loading">loading…</div></div>
   </div>
@@ -4739,13 +4896,48 @@ document.getElementById('landing-theme-btn').addEventListener('click', () => {
   setTheme(current === 'dark' ? 'light' : 'dark');
 });
 
+// ── Landing menu ─────────────────────────────────────────
+// The front door for a first visit: Live first, so a newcomer sees the
+// trend intake before they are asked for a key or a question. Opening any
+// modal from here works because the overlays sit above #landing; a card
+// click inside Live already routes through revealApp() when the app is not
+// yet active.
+(() => {
+  const btn  = document.getElementById('landing-menu-btn');
+  const menu = document.getElementById('landing-menu');
+  if (!btn || !menu) return;
+  const SEEN = 'whatthefad_menu_seen';
+  try { if (localStorage.getItem(SEEN)) btn.classList.add('seen'); } catch (_) {}
+
+  function setOpen(open) {
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      btn.classList.add('seen');
+      try { localStorage.setItem(SEEN, '1'); } catch (_) {}
+    }
+  }
+  btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!menu.classList.contains('open')); });
+  document.addEventListener('click', (e) => {
+    if (menu.classList.contains('open') && !e.target.closest('#landing-menu, #landing-menu-btn')) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('open')) setOpen(false); });
+  menu.querySelectorAll('[data-action]').forEach((el) => {
+    el.addEventListener('click', () => {
+      setOpen(false);
+      if (el.dataset.action === 'live') openLiveTrends();
+      else if (el.dataset.action === 'library') openLibrary();
+    });
+  });
+})();
+
 // ══════════════════════════════════════════════
 // THEME TOGGLE
 // ══════════════════════════════════════════════
 function setTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   localStorage.setItem('whatthefad_theme', theme);
-  const icon = theme === 'dark' ? '&#x2600;' : '&#x263D;';
+  const icon = `<svg class="oi"><use href="#oi-${theme === 'dark' ? 'sun' : 'moon'}"/></svg>`;
   document.getElementById('theme-btn').innerHTML = icon;
   const landingBtn = document.getElementById('landing-theme-btn');
   if (landingBtn) landingBtn.innerHTML = icon;
@@ -4870,25 +5062,112 @@ async function fetchRadarGtrends() {
   };
 }
 
+// Public lists: platforms' own charts, read through public.radar_charts_recent
+// (pw-radar sql/charts-public-read-2026-09-10.sql). Only a source holding a
+// reviewed data_rights row reaches that view, so a source withdrawn there
+// vanishes here with no client change. Each list is bound to a climate domain
+// where it has one; the rest are cross-domain timing lists. Rows of people's
+// writing (Reddit, RSS, Steam...) never leave radar.items: the 2026-08-10
+// egress rule stands, and those feeds keep going through the live proxies.
+const RADAR_LISTS = [
+  { slug: 'apple-music-us',            domain: 'music',    take: 10, label: 'Apple Music · most-played (US)',
+    q: (r) => `Why is "${r.title}" on Apple Music's most-played chart this week?` },
+  { slug: 'apple-apps-us',             domain: 'tech',     take: 10, label: 'App Store · top free (US)',
+    q: (r) => `Why is ${r.title} a top free app right now?` },
+  { slug: 'wiktionary-internet-slang', domain: 'language', take: 8,  label: 'Wiktionary · new internet slang · CC BY-SA',
+    q: (r) => `Since when is "${r.title}" a word, and why now?` },
+  // wiktionary-slang (general "English slang") is in the view but not listed:
+  // the first live read of it put slurs on the front door. internet slang is
+  // the cultural list; the general feed stays a desk read. Raf's call to add
+  // it back, or to withdraw it in radar.data_rights.
+  { slug: 'google-trends',             domain: null,       take: 10, label: 'Google Trends · daily trending (US)',
+    q: (r) => `Why is ${r.title} trending today?` },
+  { slug: 'google-trends-gb',          domain: null,       take: 10, label: 'Google Trends · daily trending (GB)',
+    q: (r) => `Why is ${r.title} trending in the UK today?` },
+  { slug: 'yt-trending-us',            domain: null,       take: 8,  label: 'YouTube · mostPopular (US)',
+    q: (r) => `Why is this video trending: ${r.title}` },
+  { slug: 'yt-trending-gb',            domain: null,       take: 8,  label: 'YouTube · mostPopular (GB)',
+    q: (r) => `Why is this video trending in the UK: ${r.title}` },
+  { slug: 'apple-podcasts-us',         domain: null,       take: 8,  label: 'Apple Podcasts · top (US)',
+    q: (r) => `Why is the podcast "${r.title}" charting this week?` },
+  { slug: 'apple-books-us',            domain: null,       take: 8,  label: 'Apple Books · top free (US)',
+    q: (r) => `Why is "${r.title}" a top free book right now?` },
+];
+
+// Charts are daily snapshots (one row per entry per day), so a list is the
+// latest snapshot per source, in rank order. Trends and Wiktionary rows are
+// one per (entry, day) with no rank; newest first, deduped by title.
+function latestSnapshotPerSource(rows) {
+  const bySlug = {};
+  for (const r of rows) (bySlug[r.source_slug] ||= []).push(r);
+  for (const slug of Object.keys(bySlug)) {
+    const rs = bySlug[slug];
+    if (rs.some((r) => r.rank != null)) {
+      const day = (r) => (r.published_at || '').slice(0, 10);
+      const latest = rs.map(day).sort().pop();
+      bySlug[slug] = rs.filter((r) => day(r) === latest).sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9));
+    } else {
+      const seen = new Set();
+      bySlug[slug] = rs
+        .sort((a, b) => (b.published_at || '').localeCompare(a.published_at || ''))
+        .filter((r) => { const k = (r.title || '').toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+    }
+  }
+  return bySlug;
+}
+
 async function fetchRadar() {
   if (!sb) return { error: 'shared library client unavailable' };
-  const [climate, signals, gtrends] = await Promise.all([
+  const since36h = new Date(Date.now() - 36 * 3600 * 1000).toISOString();
+  const [climate, signals, charts, slang] = await Promise.all([
     sb.from('climate_scores_live')
       .select('scan_run, scope_key, deviation, n, confidence, computed_at')
       .eq('scope_type', 'domain').eq('window_key', '7d')
       .order('computed_at', { ascending: false }).limit(40),
     sb.from('radar_signals_reviewed')
-      .select('title, type, migration_stage, why_now, domain, pressure_system, confidence, first_seen')
+      .select('title, type, migration_stage, why_now, domain, open_secret, confidence, first_seen')
       .limit(20),
-    sb.from('radar_gtrends_daily')
-      .select('title, approx_traffic, published_at, picture')
-      .order('published_at', { ascending: false }).limit(10),
+    sb.from('radar_charts_recent')
+      .select('source_slug, kind, list, region, title, url, published_at, rank, views, approx_traffic, picture')
+      .neq('kind', 'wiktionary').gte('published_at', since36h)
+      .order('published_at', { ascending: false }).limit(800),
+    sb.from('radar_charts_recent')
+      .select('source_slug, kind, title, url, published_at, category')
+      .eq('kind', 'wiktionary')
+      .order('published_at', { ascending: false }).limit(60),
   ]);
   return {
     climate: climate.data || [], climateError: climate.error?.message,
     signals: signals.data || [], signalsError: signals.error?.message,
-    gtrends: gtrends.data || [],
+    lists: latestSnapshotPerSource([...(charts.data || []), ...(slang.data || [])]),
+    listsError: charts.error?.message || slang.error?.message,
   };
+}
+
+function renderChartList(l, rows) {
+  const cards = rows.slice(0, l.take).map((r) => {
+    const thumb = r.picture
+      ? `<img class="trend-thumb" src="${escHtml(r.picture)}" alt="" loading="lazy" onerror="this.closest('.trend-item').classList.remove('has-thumb'); this.remove()">`
+      : '';
+    const meta = [
+      r.rank != null ? `#${r.rank}` : '',
+      r.views ? `${Number(r.views).toLocaleString()} views` : '',
+      r.approx_traffic ? `${r.approx_traffic} searches` : '',
+      r.category ? r.category.replace(/^English /, '') : '',
+    ].filter(Boolean).map((m) => `<span>${escHtml(m)}</span>`).join('');
+    const link = r.url
+      ? `<a href="${escHtml(r.url)}" target="_blank" rel="noopener">open <svg class="oi oi-sm"><use href="#oi-external"/></svg></a>`
+      : '';
+    return `
+      <div class="trend-item${thumb ? ' has-thumb' : ''}" data-q="${escHtml(l.q(r))}">
+        ${thumb}<div class="trend-item-body">
+          <div class="trend-item-title">${escHtml(r.title)}</div>
+          <div class="trend-item-meta">${meta}${link}</div>
+        </div>
+      </div>`;
+  });
+  const head = (l.domain ? `${l.domain} · ` : '') + l.label;
+  return `<div class="live-section-label">${escHtml(head)}</div><div class="trend-grid">${cards.join('')}</div>`;
 }
 
 function renderRadar(data) {
@@ -4906,13 +5185,14 @@ function renderRadar(data) {
   domains.sort((a, b) => (b.deviation ?? 0) - (a.deviation ?? 0));
   if (domains.length) {
     const run = domains[0].scan_run || '';
-    out.push(`<div class="live-section-label">pw-radar · cultural climate · 7-day deviation vs baseline${run ? ' · run ' + escHtml(run) : ''}</div>`);
+    out.push(`<div class="live-section-label">pw-radar · cultural climate · 7-day deviation vs baseline · every domain${run ? ' · run ' + escHtml(run) : ''}</div>`);
     out.push('<div class="trend-grid">');
     for (const d of domains) {
       const dev = Number(d.deviation) || 0;
       const sign = dev >= 0 ? '+' : '';
+      const q = `What is pushing ${d.scope_key} ${dev >= 0 ? 'above' : 'below'} its baseline this week (${sign}${dev.toFixed(2)}σ on pw-radar)?`;
       out.push(`
-        <div class="trend-item">
+        <div class="trend-item" data-q="${escHtml(q)}">
           <div class="trend-item-title">${escHtml(d.scope_key)}</div>
           <div class="trend-item-meta">
             <span>${sign}${dev.toFixed(2)}σ</span>
@@ -4926,6 +5206,17 @@ function renderRadar(data) {
     out.push(`<div class="live-pane-empty">no climate scores${data.climateError ? ' — ' + escHtml(data.climateError) : ''}</div>`);
   }
 
+  const lists = data.lists || {};
+  const domainLists = RADAR_LISTS.filter((l) => l.domain && (lists[l.slug] || []).length);
+  const crossLists  = RADAR_LISTS.filter((l) => !l.domain && (lists[l.slug] || []).length);
+  if (domainLists.length || crossLists.length) {
+    out.push(`<div class="live-section-label">public lists · platforms' own charts, title and rank only · click to excavate</div>`);
+    for (const l of domainLists) out.push(renderChartList(l, lists[l.slug]));
+    for (const l of crossLists)  out.push(renderChartList(l, lists[l.slug]));
+  } else {
+    out.push(`<div class="live-pane-empty">no public lists${data.listsError ? ' — ' + escHtml(data.listsError) : ''}</div>`);
+  }
+
   out.push(`<div class="live-section-label">reviewed signals</div>`);
   if (data.signals.length) {
     out.push('<div class="trend-grid">');
@@ -4936,31 +5227,13 @@ function renderRadar(data) {
           <div class="trend-item-meta">
             ${s.domain ? `<span>${escHtml(s.domain)}</span>` : ''}
             ${s.migration_stage ? `<span>${escHtml(s.migration_stage)}</span>` : ''}
-            ${s.pressure_system ? `<span>${escHtml(s.pressure_system)}</span>` : ''}
+            ${s.open_secret ? `<span>${escHtml(s.open_secret)}</span>` : ''}
           </div>
         </div>`);
     }
     out.push('</div>');
   } else {
     out.push(`<div class="live-pane-empty">none published yet — drafts are waiting on the editorial gate</div>`);
-  }
-
-  if (data.gtrends.length) {
-    out.push(`<div class="live-section-label">today's captured trending searches</div>`);
-    out.push('<div class="trend-grid">');
-    for (const g of data.gtrends) {
-      const thumb = g.picture
-        ? `<img class="trend-thumb" src="${escHtml(g.picture)}" alt="" loading="lazy" onerror="this.closest('.trend-item').classList.remove('has-thumb'); this.remove()">`
-        : '';
-      out.push(`
-        <div class="trend-item${thumb ? ' has-thumb' : ''}" data-q="${escHtml('Why is ' + g.title + ' trending today?')}">
-          ${thumb}<div class="trend-item-body">
-            <div class="trend-item-title">${escHtml(g.title)}</div>
-            <div class="trend-item-meta">${g.approx_traffic ? `<span>${escHtml(g.approx_traffic)} searches</span>` : ''}</div>
-          </div>
-        </div>`);
-    }
-    out.push('</div>');
   }
   return out.join('');
 }
@@ -5516,7 +5789,7 @@ function renderTrendField() {
   // Real controls sit at z-index 2 above the field and keep their own clicks.
   landing.addEventListener('click', (e) => {
     if (!hot || landing.classList.contains('hidden')) return;
-    if (e.target.closest('#landing-input-wrap, #landing-controls, #landing-logo, #landing-tagline, #landing-hint')) return;
+    if (e.target.closest('#landing-input-wrap, #landing-controls, #landing-menu-btn, #landing-menu, #landing-logo, #landing-tagline, #landing-hint')) return;
     openSimulationForTrend(null, hot.trend.l);
   });
 
@@ -5639,10 +5912,12 @@ if (!document.getElementById('landing').classList.contains('hidden')) {
   document.getElementById('landing-input').focus();
 }
 
-// If no API key, prompt settings after a moment (but only on the landing page)
-if (!getKey('claude') && !document.getElementById('landing').classList.contains('hidden')) {
-  setTimeout(() => document.getElementById('settings-overlay').classList.add('open'), 800);
-}
+// No auto-prompt for a key on the landing. The overlay used to be asked to open
+// here 800ms after load, but it sat at z-index 2000 beneath #landing (3000), so
+// in practice it never showed. Now that the overlays sit above the landing
+// (2026-09-10, for the menu), a first visit is deliberately left key-free:
+// Live and the Library work without one, and the key is asked for when a
+// query actually needs it. The gear at bottom-right is the way in.
 </script>
 
 <!-- ═══ SIMULATOR (React + Babel, loaded last so landing stays fast) ═══ -->

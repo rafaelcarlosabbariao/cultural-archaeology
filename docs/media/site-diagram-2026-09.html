@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatTheFad?: the Live front door</title>
+  <style>
+    /* Tokens: the cream plate of the espresso + parchment canon (Field Record v1).
+       Resident faces only: a cold reader waits for nothing. No em dashes in copy. */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --paper:       #f2eee4;
+      --paper-2:     #e5dfd1;
+      --ink:         #1a1813;
+      --muted:       #6e6759;
+      --soft:        #6a5f52;
+      --rule:        #ded8c9;
+      --rule-solid:  #cbc3b0;
+      --accent:      #2f6b5b;
+      --accent-tint: #dfe7e2;
+      --font-sans:   -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --font-serif:  "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --font-mono:   ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1280px; width: 100%; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+    .sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.5rem; max-width: 72ch; }
+    svg { width: 100%; min-width: 900px; display: block; }
+    .colophon {
+      margin-top: 1.25rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · WhatTheFad? · 2026-09-10</p>
+    <h1>WhatTheFad?: the Live front door</h1>
+    <p class="sub">A first visit opens the menu, the menu opens Live, and every card in Live is a question the engine can excavate. Two paths reach the same platforms: the live proxies at read time, and pw-radar's daily harvest, which leaves the house only through the data-rights gate.</p>
+
+    <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="site-diagram-2026-09-title site-diagram-2026-09-desc">
+      <title id="site-diagram-2026-09-title">WhatTheFad?: the Live front door</title>
+      <desc id="site-diagram-2026-09-desc">Architecture diagram showing the landing menu opening the Live modal, Live reading Netlify proxies and pw-radar's public Supabase views, a card click starting an excavation against the Anthropic API with the user's own key, results saved to the shared library, and the platforms feeding both the live proxies and pw-radar's daily harvest, which reaches the public views only through the data-rights gate.</desc>
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6e6759"/></marker>
+        <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6b5b"/></marker>
+        <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6e6759"/></marker>
+      </defs>
+
+      <!-- plate -->
+      <rect width="100%" height="100%" fill="#f2eee4"/>
+
+      <!-- ── zones (painted first) ─────────────────────────────── -->
+      <rect x="112" y="64" width="320" height="472" rx="8" fill="rgba(26,24,19,0.02)" stroke="rgba(26,24,19,0.10)" stroke-width="0.8"/>
+      <rect x="128" y="68" width="200" height="12" rx="2" fill="#f2eee4"/>
+      <text x="228" y="77" fill="rgba(26,24,19,0.40)" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.14em">BROWSER · WHATTHEFAD.NETLIFY.APP</text>
+
+      <rect x="496" y="64" width="288" height="136" rx="8" fill="rgba(26,24,19,0.02)" stroke="rgba(26,24,19,0.10)" stroke-width="0.8"/>
+      <rect x="512" y="68" width="136" height="12" rx="2" fill="#f2eee4"/>
+      <text x="580" y="77" fill="rgba(26,24,19,0.40)" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.14em">NETLIFY FUNCTIONS</text>
+
+      <rect x="496" y="232" width="288" height="304" rx="8" fill="rgba(26,24,19,0.02)" stroke="rgba(26,24,19,0.10)" stroke-width="0.8"/>
+      <rect x="512" y="236" width="228" height="12" rx="2" fill="#f2eee4"/>
+      <text x="626" y="245" fill="rgba(26,24,19,0.40)" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.14em">SUPABASE · SHARED PEOPLEWATCHING PROJECT</text>
+
+      <!-- ── arrows (before nodes) ─────────────────────────────── -->
+      <!-- 1 landing → live -->
+      <line x1="272" y1="168" x2="272" y2="232" stroke="#6e6759" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <rect x="284" y="190" width="40" height="12" rx="2" fill="#f2eee4"/>
+      <text x="304" y="199" fill="#6a5f52" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">MENU</text>
+
+      <!-- 2 live → proxies (http) -->
+      <path d="M400,260 H464 Q472,260 472,252 V144 Q472,136 480,136 H528" fill="none" stroke="#6e6759" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-link)"/>
+      <rect x="420" y="192" width="44" height="12" rx="2" fill="#f2eee4"/>
+      <text x="442" y="201" fill="#6a5f52" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">FETCH</text>
+
+      <!-- 3 live → public views (anon read) -->
+      <path d="M400,284 H448 Q456,284 456,292 V300 Q456,308 464,308 H528" fill="none" stroke="#6e6759" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-link)"/>
+      <rect x="460" y="288" width="60" height="12" rx="2" fill="#f2eee4"/>
+      <text x="490" y="297" fill="#6a5f52" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">ANON READ</text>
+
+      <!-- 4 live → excavation (the loop) -->
+      <line x1="272" y1="312" x2="272" y2="392" stroke="#1a1813" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <rect x="284" y="344" width="88" height="12" rx="2" fill="#f2eee4"/>
+      <text x="328" y="353" fill="#6a5f52" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">CLICK A CARD</text>
+
+      <!-- 5 excavation → anthropic (byok), routed under the supabase zone -->
+      <path d="M272,472 V560 Q272,568 280,568 H1000 Q1008,568 1008,560 V536" fill="none" stroke="#6e6759" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-link)"/>
+      <rect x="600" y="548" width="80" height="12" rx="2" fill="#f2eee4"/>
+      <text x="640" y="557" fill="#6a5f52" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">BYOK CLAUDE</text>
+
+      <!-- 6 excavation → library -->
+      <path d="M400,432 H456 Q464,432 464,440 V484 Q464,492 472,492 H528" fill="none" stroke="#6e6759" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <rect x="408" y="456" width="48" height="12" rx="2" fill="#f2eee4"/>
+      <text x="432" y="465" fill="#6a5f52" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">SAVE</text>
+
+      <!-- 7 proxies → platforms (live call) -->
+      <line x1="752" y1="136" x2="880" y2="136" stroke="#6e6759" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-link)"/>
+      <rect x="796" y="116" width="40" height="12" rx="2" fill="#f2eee4"/>
+      <text x="816" y="125" fill="#6a5f52" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">LIVE</text>
+
+      <!-- 8 platforms → radar.items (daily harvest) -->
+      <path d="M1008,168 V400 Q1008,408 1000,408 H752" fill="none" stroke="#6e6759" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-link)"/>
+      <rect x="1020" y="276" width="96" height="12" rx="2" fill="#f2eee4"/>
+      <text x="1068" y="285" fill="#6a5f52" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">DAILY HARVEST</text>
+
+      <!-- 9 radar.items → public views (the gate) -->
+      <line x1="640" y1="376" x2="640" y2="344" stroke="#2f6b5b" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+      <rect x="652" y="354" width="112" height="12" rx="2" fill="#f2eee4"/>
+      <text x="708" y="363" fill="#2f6b5b" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">DATA-RIGHTS GATE</text>
+
+      <!-- ── nodes ─────────────────────────────────────────────── -->
+      <!-- landing (input) -->
+      <rect x="144" y="104" width="256" height="64" rx="6" fill="#f2eee4"/>
+      <rect x="144" y="104" width="256" height="64" rx="6" fill="rgba(110,103,89,0.10)" stroke="#6a5f52" stroke-width="1"/>
+      <rect x="152" y="110" width="32" height="12" rx="2" fill="transparent" stroke="rgba(106,95,82,0.40)" stroke-width="0.8"/>
+      <text x="168" y="119" fill="rgba(106,95,82,0.8)" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">PAGE</text>
+      <text x="272" y="138" fill="#1a1813" font-size="12" font-weight="600" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Landing</text>
+      <text x="272" y="154" fill="#6e6759" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">menu, top-left: Live first</text>
+
+      <!-- live (focal) -->
+      <rect x="144" y="232" width="256" height="80" rx="6" fill="#f2eee4"/>
+      <rect x="144" y="232" width="256" height="80" rx="6" fill="#dfe7e2" stroke="#2f6b5b" stroke-width="1"/>
+      <rect x="152" y="238" width="36" height="12" rx="2" fill="transparent" stroke="rgba(47,107,91,0.40)" stroke-width="0.8"/>
+      <text x="170" y="247" fill="rgba(47,107,91,0.8)" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">MODAL</text>
+      <text x="272" y="272" fill="#1a1813" font-size="12" font-weight="600" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Live trends</text>
+      <text x="272" y="288" fill="#6e6759" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">8 tabs · radar first · every card is a question</text>
+      <text x="272" y="302" fill="#6e6759" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">no key needed</text>
+
+      <!-- excavation (engine) -->
+      <rect x="144" y="392" width="256" height="80" rx="6" fill="#f2eee4"/>
+      <rect x="144" y="392" width="256" height="80" rx="6" fill="#f2eee4" stroke="#1a1813" stroke-width="1"/>
+      <rect x="152" y="398" width="44" height="12" rx="2" fill="transparent" stroke="rgba(26,24,19,0.40)" stroke-width="0.8"/>
+      <text x="174" y="407" fill="rgba(26,24,19,0.8)" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">ENGINE</text>
+      <text x="272" y="432" fill="#1a1813" font-size="12" font-weight="600" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Excavation</text>
+      <text x="272" y="448" fill="#6e6759" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">decode the sign · name the code · expose the gap</text>
+      <text x="272" y="462" fill="#6e6759" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">simulation · report · dispatch</text>
+
+      <!-- proxies (backend) -->
+      <rect x="528" y="104" width="224" height="64" rx="6" fill="#f2eee4"/>
+      <rect x="528" y="104" width="224" height="64" rx="6" fill="#f2eee4" stroke="#1a1813" stroke-width="1"/>
+      <rect x="536" y="110" width="40" height="12" rx="2" fill="transparent" stroke="rgba(26,24,19,0.40)" stroke-width="0.8"/>
+      <text x="556" y="119" fill="rgba(26,24,19,0.8)" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">PROXY</text>
+      <text x="640" y="138" fill="#1a1813" font-size="12" font-weight="600" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Live proxies</text>
+      <text x="640" y="154" fill="#6e6759" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">reddit · youtube · bluesky · tiktok · music</text>
+
+      <!-- public views (store) -->
+      <rect x="528" y="272" width="224" height="72" rx="6" fill="#f2eee4"/>
+      <rect x="528" y="272" width="224" height="72" rx="6" fill="rgba(26,24,19,0.05)" stroke="#6e6759" stroke-width="1"/>
+      <rect x="536" y="278" width="36" height="12" rx="2" fill="transparent" stroke="rgba(110,103,89,0.40)" stroke-width="0.8"/>
+      <text x="554" y="287" fill="rgba(110,103,89,0.8)" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">VIEWS</text>
+      <text x="640" y="310" fill="#1a1813" font-size="12" font-weight="600" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Public radar views</text>
+      <text x="640" y="326" fill="#6e6759" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">climate_scores_live · radar_charts_recent</text>
+      <text x="640" y="338" fill="#6e6759" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">radar_gtrends_daily · anon, select only</text>
+
+      <!-- radar.items (boundary) -->
+      <rect x="528" y="376" width="224" height="64" rx="6" fill="#f2eee4"/>
+      <rect x="528" y="376" width="224" height="64" rx="6" fill="rgba(47,107,91,0.05)" stroke="rgba(47,107,91,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+      <rect x="536" y="382" width="40" height="12" rx="2" fill="transparent" stroke="rgba(47,107,91,0.40)" stroke-width="0.8"/>
+      <text x="556" y="391" fill="rgba(47,107,91,0.8)" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">RADAR</text>
+      <text x="640" y="410" fill="#1a1813" font-size="12" font-weight="600" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">radar.items</text>
+      <text x="640" y="426" fill="#6e6759" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">no API grants · rows never leave</text>
+
+      <!-- library (store) -->
+      <rect x="528" y="464" width="224" height="56" rx="6" fill="#f2eee4"/>
+      <rect x="528" y="464" width="224" height="56" rx="6" fill="rgba(26,24,19,0.05)" stroke="#6e6759" stroke-width="1"/>
+      <rect x="536" y="470" width="36" height="12" rx="2" fill="transparent" stroke="rgba(110,103,89,0.40)" stroke-width="0.8"/>
+      <text x="554" y="479" fill="rgba(110,103,89,0.8)" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+      <text x="640" y="496" fill="#1a1813" font-size="12" font-weight="600" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Library</text>
+      <text x="640" y="510" fill="#6e6759" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">cultural_events · anon + RLS</text>
+
+      <!-- platforms (external) -->
+      <rect x="880" y="104" width="256" height="64" rx="6" fill="#f2eee4"/>
+      <rect x="880" y="104" width="256" height="64" rx="6" fill="rgba(26,24,19,0.03)" stroke="rgba(26,24,19,0.30)" stroke-width="1"/>
+      <rect x="888" y="110" width="28" height="12" rx="2" fill="transparent" stroke="rgba(26,24,19,0.40)" stroke-width="0.8"/>
+      <text x="902" y="119" fill="rgba(26,24,19,0.8)" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">EXT</text>
+      <text x="1008" y="138" fill="#1a1813" font-size="12" font-weight="600" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Platforms</text>
+      <text x="1008" y="154" fill="#6e6759" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">reddit · youtube · bluesky · tiktok · apple · google</text>
+
+      <!-- anthropic (external) -->
+      <rect x="880" y="472" width="256" height="64" rx="6" fill="#f2eee4"/>
+      <rect x="880" y="472" width="256" height="64" rx="6" fill="rgba(26,24,19,0.03)" stroke="rgba(26,24,19,0.30)" stroke-width="1"/>
+      <rect x="888" y="478" width="28" height="12" rx="2" fill="transparent" stroke="rgba(26,24,19,0.40)" stroke-width="0.8"/>
+      <text x="902" y="487" fill="rgba(26,24,19,0.8)" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">API</text>
+      <text x="1008" y="506" fill="#1a1813" font-size="12" font-weight="600" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">Anthropic API</text>
+      <text x="1008" y="522" fill="#6e6759" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">the visitor's own key, browser to API</text>
+
+      <!-- ── legend strip ──────────────────────────────────────── -->
+      <line x1="112" y1="628" x2="1136" y2="628" stroke="rgba(26,24,19,0.10)" stroke-width="0.8"/>
+      <text x="112" y="648" fill="#6e6759" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace" letter-spacing="0.14em">LEGEND</text>
+
+      <rect x="192" y="640" width="16" height="12" rx="2" fill="#dfe7e2" stroke="#2f6b5b" stroke-width="1"/>
+      <text x="216" y="649" fill="#6e6759" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace">the front door</text>
+
+      <rect x="336" y="640" width="16" height="12" rx="2" fill="rgba(26,24,19,0.05)" stroke="#6e6759" stroke-width="1"/>
+      <text x="360" y="649" fill="#6e6759" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace">store, anon read</text>
+
+      <rect x="496" y="640" width="16" height="12" rx="2" fill="rgba(26,24,19,0.03)" stroke="rgba(26,24,19,0.30)" stroke-width="1"/>
+      <text x="520" y="649" fill="#6e6759" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace">outside the house</text>
+
+      <rect x="656" y="640" width="16" height="12" rx="2" fill="rgba(47,107,91,0.05)" stroke="rgba(47,107,91,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+      <text x="680" y="649" fill="#6e6759" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace">egress boundary</text>
+
+      <line x1="816" y1="646" x2="848" y2="646" stroke="#6e6759" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="856" y="649" fill="#6e6759" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace">http, at read time</text>
+
+      <line x1="1000" y1="646" x2="1032" y2="646" stroke="#6e6759" stroke-width="1.2"/>
+      <text x="1040" y="649" fill="#6e6759" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, monospace">in-house write</text>
+    </svg>
+
+    <p class="colophon">docs/live-front-door-2026-09-10.md is the decision record. Diagram: architecture, doc-wide, cream plate, resident faces. Two accents: the modal a first visit opens, and the gate rows must pass to leave.</p>
+  </div>
+</body>
+</html>
