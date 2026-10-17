@@ -101,9 +101,11 @@ ruled **conform**: the rule is not amended, and no row of a person's writing lea
 - **Opened by the licence read: pw-radar's YouTube retention.** The 7-day view is inside
   the 30-day limit, but `radar.items` keeps YouTube rows indefinitely: on 2026-10-17,
   1,542 (US) and 1,546 (GB) trending rows and 1,913 comment-watchlist rows were older than
-  30 days. That is pw-radar's to fix.
-- **`wiktionary-slang`:** still undecided; Raf asked to see the terms first. Until then it
-  stays readable through the anon key while hidden on the page.
+  30 days. Raf ruled refresh, never delete: `pw-radar/ingest/youtube_refresh.py` re-fetches
+  rows older than 25 days, daily in `trends.yml` (pw-radar `6d60d62`).
+- **`wiktionary-slang`: listed.** Raf, shown the week's terms on both Wiktionary lists:
+  "Don't filter the wiktionary list. everything goes in." Both lists show unfiltered,
+  slurs and vulgarity included.
 - **Removed key auto-prompt:** no action needed.
 
 ## 3. Obra Icons

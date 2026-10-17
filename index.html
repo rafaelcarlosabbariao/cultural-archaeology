@@ -5076,10 +5076,9 @@ const RADAR_LISTS = [
     q: (r) => `Why is ${r.title} a top free app right now?` },
   { slug: 'wiktionary-internet-slang', domain: 'language', take: 8,  label: 'Wiktionary · new internet slang · CC BY-SA',
     q: (r) => `Since when is "${r.title}" a word, and why now?` },
-  // wiktionary-slang (general "English slang") is in the view but not listed:
-  // the first live read of it put slurs on the front door. internet slang is
-  // the cultural list; the general feed stays a desk read. Raf's call to add
-  // it back, or to withdraw it in radar.data_rights.
+  // Both Wiktionary lists go in unfiltered, slurs and vulgarity included (Raf, 2026-10-17).
+  { slug: 'wiktionary-slang',          domain: 'language', take: 8,  label: 'Wiktionary · new slang · CC BY-SA',
+    q: (r) => `Since when is "${r.title}" a word, and why now?` },
   { slug: 'google-trends',             domain: null,       take: 10, label: 'Google Trends · daily trending (US)',
     q: (r) => `Why is ${r.title} trending today?` },
   { slug: 'google-trends-gb',          domain: null,       take: 10, label: 'Google Trends · daily trending (GB)',
