@@ -85,6 +85,27 @@ ruled **conform**: the rule is not amended, and no row of a person's writing lea
 - YouTube trending held only 6–9 rows in the last 36 h against a 50-row chart; the loader
   or its quota is worth a look in pw-radar.
 
+### Review, 2026-10-17
+
+- **YouTube 6–9 of 50: a client bug, fixed.** The loader lands 49–50 rows per region per
+  day. `fetchRadar()` filtered and picked the latest snapshot by `published_at`, which for
+  YouTube is the video's upload time, so the list kept only same-day uploads, at scattered
+  ranks. It now uses the view's `chart_day`. Checked against the live view through the
+  anon key: both regions show 49–50 rows, ranks 1–8 in order; the Apple lists are unchanged.
+- **Licence strings: read and corrected.** Apple: the RSS generator page states no terms
+  beyond copyright; Apple's Performance Partners tools page says the feeds can be added to
+  a website. YouTube: Developer Policies III.F.2.a (name YouTube as source), III.E.4.b and
+  III.E.4.d (non-authorised data and statistics stored no more than 30 days), III.E.4.e
+  (keep stored data current). The six rows now cite those and carry
+  `reviewed_by = 'Raf, 2026-10-17 terms read'`.
+- **Opened by the licence read: pw-radar's YouTube retention.** The 7-day view is inside
+  the 30-day limit, but `radar.items` keeps YouTube rows indefinitely: on 2026-10-17,
+  1,542 (US) and 1,546 (GB) trending rows and 1,913 comment-watchlist rows were older than
+  30 days. That is pw-radar's to fix.
+- **`wiktionary-slang`:** still undecided; Raf asked to see the terms first. Until then it
+  stays readable through the anon key while hidden on the page.
+- **Removed key auto-prompt:** no action needed.
+
 ## 3. Obra Icons
 
 - [icons.obra.studio](https://icons.obra.studio) — 1,047 icons, MIT (Obra Studio BV,

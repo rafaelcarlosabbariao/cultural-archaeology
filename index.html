@@ -5095,7 +5095,9 @@ const RADAR_LISTS = [
 ];
 
 // Charts are daily snapshots (one row per entry per day), so a list is the
-// latest snapshot per source, in rank order. Trends and Wiktionary rows are
+// latest snapshot per source, in rank order. The day is the view's chart_day:
+// a YouTube row's published_at is the video's upload time, so keying on it kept
+// only the videos uploaded that day (6-9 of 50). Trends and Wiktionary rows are
 // one per (entry, day) with no rank; newest first, deduped by title.
 function latestSnapshotPerSource(rows) {
   const bySlug = {};
@@ -5103,7 +5105,7 @@ function latestSnapshotPerSource(rows) {
   for (const slug of Object.keys(bySlug)) {
     const rs = bySlug[slug];
     if (rs.some((r) => r.rank != null)) {
-      const day = (r) => (r.published_at || '').slice(0, 10);
+      const day = (r) => r.chart_day || (r.published_at || '').slice(0, 10);
       const latest = rs.map(day).sort().pop();
       bySlug[slug] = rs.filter((r) => day(r) === latest).sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9));
     } else {
@@ -5118,7 +5120,8 @@ function latestSnapshotPerSource(rows) {
 
 async function fetchRadar() {
   if (!sb) return { error: 'shared library client unavailable' };
-  const since36h = new Date(Date.now() - 36 * 3600 * 1000).toISOString();
+  // Yesterday and today (UTC chart days), so a list still shows before today's load lands.
+  const sinceDay = new Date(Date.now() - 24 * 3600 * 1000).toISOString().slice(0, 10);
   const [climate, signals, charts, slang] = await Promise.all([
     sb.from('climate_scores_live')
       .select('scan_run, scope_key, deviation, n, confidence, computed_at')
@@ -5128,9 +5131,9 @@ async function fetchRadar() {
       .select('title, type, migration_stage, why_now, domain, open_secret, confidence, first_seen')
       .limit(20),
     sb.from('radar_charts_recent')
-      .select('source_slug, kind, list, region, title, url, published_at, rank, views, approx_traffic, picture')
-      .neq('kind', 'wiktionary').gte('published_at', since36h)
-      .order('published_at', { ascending: false }).limit(800),
+      .select('source_slug, kind, list, region, title, url, published_at, chart_day, rank, views, approx_traffic, picture')
+      .neq('kind', 'wiktionary').gte('chart_day', sinceDay)
+      .order('chart_day', { ascending: false }).limit(1000),
     sb.from('radar_charts_recent')
       .select('source_slug, kind, title, url, published_at, category')
       .eq('kind', 'wiktionary')
