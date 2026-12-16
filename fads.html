@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hindsight: all fads</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%234F5728%22/%3E%3Cg transform=%22translate(2 2) scale(1.143)%22 fill=%22none%22 stroke=%22%23F0EDE2%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M9.5 10.5a4.5 4.5 0 1 1 6.4 4.1c-1.6.8-1.9 1.5-1.9 3.1%22 stroke-width=%222.8%22/%3E%3Ccircle cx=%2214%22 cy=%2221.8%22 r=%221.9%22 fill=%22%23F0EDE2%22 stroke=%22none%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* All fads: every dated fad on one flight back through time. Tokens, type, the flying cards and the caught-card cursor
+   are the landing field's, in index.html; keep the two in step. */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--font-display:'Playfair Display',Georgia,serif;--font-mono:'DM Mono','Courier New',monospace;--foot:84px}
+[data-theme="light"]{--bg:#F0EDE2;--fash:#4F5728;--text:#1A1A17;--text-dim:#65645B;--surface:#E6E2D2;--surface-2:#DCD7C2;--border:#C8C2AD;--signal:#4F5728;--counter:#1A6EA8;--science:#7048C0;--social:#C45C1A;--economic:#C49A12;--cultural:#1D9E75;--gap:#B23A48}
+[data-theme="dark"]{--bg:#1B150D;--fash:#D8CBA8;--text:#F2EEE4;--text-dim:#B8AC97;--surface:#241D13;--surface-2:#2B2318;--border:#3A3025;--signal:#5FA891;--counter:#6E86E0;--science:#9B7EE0;--social:#D96A48;--economic:#D9A94E;--cultural:#2E9C74;--gap:#D97781}
+html,body{height:100%;background:var(--bg);color:var(--text);font:13px/1.6 var(--font-mono);overflow:hidden}
+button,input{font:inherit;color:inherit}[hidden]{display:none!important}
+#scene,#field,#net,#track{position:fixed;inset:0}
+#scene{overflow:hidden}
+#field{-webkit-mask-image:var(--quiet);mask-image:var(--quiet)}#net{width:100%;height:100%;-webkit-mask-image:var(--quiet);mask-image:var(--quiet)}
+#track{overflow-y:scroll;overscroll-behavior:none;scrollbar-width:none;outline:none;z-index:1}#track::-webkit-scrollbar{display:none}[data-theme="light"] #track.catch{cursor:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28"><path d="M9.5 10.5a4.5 4.5 0 1 1 6.4 4.1c-1.6.8-1.9 1.5-1.9 3.1" fill="none" stroke="%23F0EDE2" stroke-width="6.5" stroke-linecap="round"/><circle cx="14" cy="21.8" r="1.8" fill="%234F5728" stroke="%23F0EDE2" stroke-width="3.4" paint-order="stroke"/><path d="M9.5 10.5a4.5 4.5 0 1 1 6.4 4.1c-1.6.8-1.9 1.5-1.9 3.1" fill="none" stroke="%234F5728" stroke-width="2.6" stroke-linecap="round"/></svg>') 14 14, pointer}[data-theme="dark"] #track.catch{cursor:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28"><path d="M9.5 10.5a4.5 4.5 0 1 1 6.4 4.1c-1.6.8-1.9 1.5-1.9 3.1" fill="none" stroke="%231B150D" stroke-width="6.5" stroke-linecap="round"/><circle cx="14" cy="21.8" r="1.8" fill="%235FA891" stroke="%231B150D" stroke-width="3.4" paint-order="stroke"/><path d="M9.5 10.5a4.5 4.5 0 1 1 6.4 4.1c-1.6.8-1.9 1.5-1.9 3.1" fill="none" stroke="%235FA891" stroke-width="2.6" stroke-linecap="round"/></svg>') 14 14, pointer}
+.fad{position:absolute;left:0;top:0;width:var(--cw);border:1.5px solid var(--c);border-radius:4px;background:var(--bg);color:var(--ci);text-align:left;cursor:pointer;pointer-events:none;will-change:transform,opacity;overflow:hidden;visibility:hidden;outline:none}
+.fad.one{border-style:dashed}
+.fad img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--surface);filter:sepia(.12) saturate(.95)}
+.fad em{display:grid;place-items:center;aspect-ratio:4/3;padding:10px;text-align:center;background:var(--surface);font:italic 400 20px/1.2 var(--font-display)}
+.fad span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:9px 12px 11px;color:var(--text);font-size:17px;font-weight:500;line-height:1.24;letter-spacing:.2px;overflow-wrap:anywhere;text-transform:uppercase}
+.fad i{font-style:normal;color:var(--ci)}
+.fad{transition:box-shadow .25s}.fad img{transition:filter .25s}.fad.hot,.fad.sel,.fad:focus-visible{box-shadow:0 0 0 1.5px var(--c),0 10px 34px -10px var(--c)}.fad.hot img,.fad.sel img{filter:none}
+#hero{position:fixed;z-index:2;right:24px;top:14px;width:290px;text-align:right;pointer-events:none}
+#yr{display:flex;justify-content:flex-end;height:1.12em;overflow:hidden;font:700 76px/1.12 var(--font-display);letter-spacing:-1px;color:var(--signal);font-variant-numeric:lining-nums tabular-nums;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 88%,transparent)}#yr b{display:block;flex:none;will-change:transform}#yr s{display:block;width:max-content;height:1.12em;text-decoration:none}
+#line{font:italic 400 16px/1.32 var(--font-display);color:var(--text-dim);margin:2px 0 5px;text-wrap:balance}#line,#nums{transition:opacity .22s}#hero.turn #line,#hero.turn #nums{opacity:0}
+#line,#nums,#hint{text-shadow:0 0 5px var(--bg),0 0 5px var(--bg),0 0 12px var(--bg)}
+#nums{color:var(--text-dim);font-size:11.5px;line-height:1.5}
+#find{position:fixed;z-index:3;left:24px;top:56px;width:210px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 13px;font-size:13px;outline:none}
+#find:focus{border-color:var(--signal);box-shadow:0 0 0 3px color-mix(in srgb,var(--signal) 14%,transparent)}#find::placeholder{color:var(--text-dim);opacity:1}
+#hint{position:fixed;z-index:2;left:24px;top:98px;width:210px;line-height:1.5;font-size:12px;color:var(--text-dim);pointer-events:none;transition:opacity .4s}#hint.gone,body.op #hint{opacity:0}
+#logo{text-decoration:none;position:fixed;z-index:3;left:24px;top:18px;font:700 26px/1 var(--font-display);letter-spacing:-.5px;color:var(--signal)}
+.dom{position:fixed;z-index:2;left:0;top:0;background:color-mix(in srgb,var(--bg) 78%,transparent);border:1px solid transparent;border-radius:4px;padding:3px 8px;font-size:12px;letter-spacing:.4px;color:var(--ci);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,opacity .2s}
+.dom b{font-weight:400}.dom:hover,.dom.on{background:var(--bg);border-color:var(--c)}.dom[aria-pressed="true"]{background:var(--c);color:var(--bg);border-color:var(--c)}.dom.off{opacity:.3}
+#foot{position:fixed;z-index:3;left:0;right:0;bottom:0;height:var(--foot);display:flex;align-items:center;gap:16px;padding:0 24px;background:linear-gradient(transparent,var(--bg) 30%)}
+.b{background:var(--bg);border:1px solid var(--border);border-radius:4px;min-width:32px;height:32px;padding:0 10px;color:var(--text-dim);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}.b.sq{padding:0}.b:hover{color:var(--text);border-color:var(--text-dim)}.b:disabled{opacity:.35;cursor:default}
+.b:focus-visible,#logo:focus-visible,.full:focus-visible,.dom:focus-visible,#card a:focus-visible,.tie:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+#strip{position:relative;flex:1;min-width:0;height:66px}#strip canvas{position:absolute;inset:0;width:100%;height:100%}
+#strip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}#strip:focus-within{outline:2px solid var(--signal);outline-offset:3px;border-radius:4px}
+#card{position:fixed;z-index:4;right:0;top:0;bottom:0;width:380px;background:var(--bg);border-left:1px solid var(--border);overflow-y:auto;padding:0 20px 24px;transform:translateX(102%);visibility:hidden}
+#top{position:sticky;top:0;z-index:1;display:flex;gap:6px;background:var(--bg);padding:14px 0 12px}#top .sp{flex:1}
+#pic{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:6px;border:1px solid var(--border)}
+#cred{font-size:11px;line-height:1.45;color:var(--text-dim);margin:7px 0 16px}#card a{color:inherit}
+#card h2{font:700 30px/1.12 var(--font-display);color:var(--signal);letter-spacing:-.5px;text-wrap:balance}#sub{color:var(--text-dim);margin:6px 0 16px}
+.full{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--signal);color:var(--bg)!important;border-radius:8px;padding:11px 16px;margin-bottom:12px;text-decoration:none}.full:hover{filter:brightness(1.12)}
+.sec{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 16px 14px;margin-bottom:12px}
+.sec h3{font:400 11px/1.4 var(--font-mono);letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px}.sec p+p{margin-top:8px}.sec b{font-weight:500;color:var(--signal)}.sec small{display:block;font-size:11.5px;color:var(--text-dim)}
+.tie{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;font:italic 400 16px/1.3 var(--font-display)}.tie img{width:52px;height:52px;object-fit:cover;border-radius:4px;border:1px solid var(--gap);flex:none}.tie+small{margin:5px 0 12px}
+@media(max-width:860px){:root{--foot:70px}#logo{left:16px;top:14px;font-size:22px}#hero{right:16px;top:8px;width:200px}#yr{font-size:52px}#line{font-size:13.5px}#nums{font-size:10.5px}#find{left:16px;top:46px;width:132px;padding:6px 10px;font-size:12px;transition:opacity .25s}body.op #find,body.op #line,body.op #nums{opacity:0}body.op #find{pointer-events:none}#hint{left:16px;top:84px;width:140px;font-size:11px}
+ .dom{font-size:10px;padding:2px 4px;letter-spacing:0}.fad span{font-size:13px;margin:6px 8px 7px;letter-spacing:0}#foot{padding:0 14px;gap:10px}#strip{height:54px}
+ #card{left:0;width:auto;top:38vh;border-left:0;border-top:1px solid var(--border);border-radius:14px 14px 0 0;padding:0 16px 24px}}
+@media(prefers-reduced-motion:reduce){.fad,.fad img,#line,#nums,#find,.dom,#hint{transition:none}}
+</style></head><body>
+<main id="scene" aria-label="Every fad, 2026 back to 1977"><canvas id="net" aria-hidden="true"></canvas><div id="field"></div></main>
+<div id="track" tabindex="0" aria-label="Scroll to travel through time"><div id="len"></div></div>
+<a id="logo" href="index.html" title="Back to the home screen">Hindsight</a><div id="rim"></div>
+<div id="hero"><div id="yr" role="img"></div><div id="line"></div><div id="nums"></div></div>
+<input id="find" list="fl" placeholder="Find a fad" aria-label="Find a fad" autocomplete="off"><datalist id="fl"></datalist><div id="hint"></div>
+<div id="foot"><button class="b sq" id="play"></button><div id="strip"><canvas aria-hidden="true"></canvas><input type="range" id="scrub" min="1977" max="2027" step="0.01" value="2027" aria-label="Year"></div><button class="b sq" id="theme" aria-label="Switch appearance"></button></div>
+<aside id="card" aria-label="The fad" aria-live="polite"></aside>
+<script src="fads/data.js"></script>
+<script>
+(()=>{const H=window.HINDSIGHT_FADS,F=H.f,T=H.t,Y=H.y,D=H.d,$=s=>document.querySelector(s),by=Object.fromEntries(F.map(f=>[f.k,f])),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// the index also files by broad topic; only subjects that name something happening are shown
+const TOPIC=/^(Islam|Shiite Muslims|Muslims and Islam|Women and Girls|Mayors|Governors.*|Current News|Environment|Social Conditions and Trends|Families and Family Life|Violence|Conservatism.*)$/;Object.values(Y).forEach(v=>v.nw=v.nw.filter(n=>!TOPIC.test(n[0])));
+F.forEach(f=>f.n=f.n[0].toUpperCase()+f.n.slice(1));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),yr=f=>Math.floor(f.x),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const clean=s=>s.replace(/ \([^)]*\)/g,'').replace('Germany, Reunification of','German reunification').replace('Middle East and North Africa Unrest','Middle East unrest').replace('Russian Interference in 2016 US Elections and Ties to Trump Associates','Russian interference in 2016').replace('Arms Control and Limitation and Disarmament','Arms control');
+const ties=k=>T.filter(t=>t.a===k||t.b===k),other=(t,k)=>t.a===k?t.b:t.a;
+// six groups take the site's own category pigments
+const G=[['fash',[4,11]],['cultural',[1,2]],['counter',[0]],['science',[8,6,5]],['social',[10,3]],['economic',[9,7]]],grp={};G.forEach((g,i)=>g[1].forEach(d=>grp[d]=i));const hue=d=>G[grp[d]][0];
+F.forEach(f=>f.n2=f.r.map((r,i)=>r&&i!==f.h?i:-1).filter(i=>i>=0));const inDom=(f,d)=>f.h===d||!!f.r[d];
+// a domain is a direction: its fads always come out of the distance along the same bearing. Wider where more fads began.
+const RIM=[6,5,9,7,10,3,0,4,11,1,2,8],cnt=RIM.map(d=>F.filter(f=>f.h===d).length),wid=cnt.map(n=>Math.sqrt(n)+1.3),W0=wid.reduce((a,b)=>a+b),sec={};
+{let a=-wid[0]/W0*Math.PI;RIM.forEach((d,i)=>{const w=wid[i]/W0*Math.PI*2;sec[d]=[a,w];a+=w})}
+const mid=d=>sec[d][0]+sec[d][1]/2;
+// depth is time: today at the front, 1977 at the far end. A year is as deep as the number of fads that began in it.
+const GAP=300,GAIN=2.2,Y1=2026,Y0=1977,D0={},L={};{let d=0;for(let y=Y1;y>=Y0;y--){const a=F.filter(f=>yr(f)===y).sort((p,q)=>q.x-p.x||p.k.localeCompare(q.k));D0[y]=d;L[y]=130+GAP*a.length;a.forEach((f,i)=>f.d=d+(i+.6)/a.length*(L[y]-60));d+=L[y]}}
+const END=by['skinny-jeans'].d+60,START=-420,DEEP=5600,NEAR=560,P=1250,O=[...F].sort((a,b)=>a.d-b.d);
+// each fad keeps to its domain's bearing and clear of the ones just ahead and behind it
+{let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;O.forEach((f,i)=>{let best=-1;const prev=O.slice(Math.max(0,i-9),i);for(let k=0;k<90;k++){const [a0,w]=sec[f.h],a=a0+w*(.1+rnd()*.8),sn=Math.abs(Math.sin(a)),r=lerp(.52+rnd()*.48,.74+rnd()*.26,sn*sn),u=Math.cos(a)*r,v=Math.sin(a)*r;let m=9;/* the top right is the year's corner, kept clear */prev.forEach(q=>{const s=P/(P+f.d-q.d);m=Math.min(m,Math.hypot((u*s-q.u)*1.9,(v*s-q.v)*1.25)+(f.d-q.d)/2600,Math.hypot((u-q.u)*1.9,(v-q.v)*1.25)+(f.d-q.d)/1500)});if(u>.46&&v<-.48)m-=3;if(m>best){best=m;f.u=u;f.v=v}}})}
+const S={cam:still?START:-3400,v:0,t:START,play:!still,idle:9,fly:null,dv:0,mult:1,y:0,hot:null,sel:null,dom:null,pan:0,pv:0,px:0,py:0,scrub:0},track=$('#track'),field=$('#field'),cv=$('#net'),c=cv.getContext('2d');
+// a spring that never overshoots: speed builds and falls away, it never jumps
+const damp=(x,v,to,w,dt)=>{const e=x-to,q=(v+w*e)*dt,k=Math.exp(-w*dt);return [to+(e+q)*k,(v-w*q)*k]},smooth=x=>(x=clamp(x,0,1),x*x*(3-2*x));
+let W=0,Hh=0,nar=false,C={},mx=null,my=null,V={};
+const css=()=>{const s=getComputedStyle(document.documentElement);['bg','text','text-dim','surface','surface-2','border','fash','signal','counter','science','social','economic','cultural','gap'].forEach(k=>C[k]=s.getPropertyValue('--'+k).trim())};
+const ink=d=>`color-mix(in srgb,var(--${hue(d)}) 72%,var(--text))`;
+F.forEach(f=>{const n=document.createElement('button');n.type='button';n.className='fad'+(f.one?' one':'');n.style.cssText=`--c:var(--${hue(f.h)});--ci:${ink(f.h)}`;n.innerHTML=`${f.p?`<img src="${f.p.f}" alt="" decoding="async" draggable="false"${f.p.o!=null?` style="object-position:50% ${f.p.o}%"`:''}>`:`<em>${esc(f.n)}</em>`}<span><i>’${String(yr(f)).slice(2)}</i> ${esc(f.n)}</span>`;n.setAttribute('aria-label',`${f.n}, ${yr(f)}`);n.onclick=()=>open(f.k);f.el=n;f.pop=1;f.vis=0;f.dm=1});
+O.forEach((f,i)=>{f.el.style.zIndex=O.length-i;field.appendChild(f.el)});(async()=>{for(const f of O){const i=f.el.querySelector('img');if(i)await i.decode().catch(()=>{})}})();
+RIM.forEach(d=>{const n=document.createElement('button');n.className='dom';n.dataset.d=d;n.style.cssText=`--c:var(--${hue(d)});--ci:${ink(d)}`;n.setAttribute('aria-pressed','false');n.onclick=()=>{S.dom=S.dom===d?null:d;document.querySelectorAll('.dom').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===S.dom))};$('#rim').append(n)});
+const rimEl=Object.fromEntries([...document.querySelectorAll('.dom')].map(n=>[n.dataset.d,n]));
+function view(){const p=nar?0:380*S.pan,w=W-p,foot=nar?70:84,h=nar?lerp(Hh-foot,Hh*.38,S.pan):Hh-foot,tp=nar?lerp(158,44,S.pan):0,hh=(h-tp)/2;V={w,h,hh,tp,cx:w/2,cy:tp+hh+(nar?0:10),rx:w/2-(nar?64:128),ry:Math.max(50,hh-(nar?88:126)),cw:nar?120:200}}
+const proj=(u,v,z)=>{const s=P/(P-z);return [V.cx+(u*V.rx-S.px)*s+S.px,V.cy+(v*V.ry-S.py)*s+S.py,s]};
+const rimAt=d=>{const a=mid(d);return [V.cx+Math.cos(a)*(V.w/2-(nar?30:64)),V.cy+Math.sin(a)*(V.hh-(nar?16:24))]};
+const zOf=f=>S.cam-f.d,yearAt=d=>{for(let y=Y1;y>=Y0;y--)if(d<D0[y]+L[y])return y;return Y0};
+function size(){W=innerWidth;Hh=innerHeight;nar=W<=860;const d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=Hh*d;view();document.documentElement.style.setProperty('--cw',V.cw+'px');dw=[...dig[0].children].map(n=>n.getBoundingClientRect().width);$('#len').style.height=((END-START)/GAIN+Hh)+'px';F.forEach(f=>f.hgt=f.el.offsetHeight);$('#hint').textContent=nar?'Swipe up to go back in time':'Scroll to go back in time. Catch a fad to open it.';lay='';RIM.forEach(x=>{rimEl[x].textContent=nar?D[x].split(/,| and /)[0]:D[x]});sync();layout();strip()}
+// the year, the rim, the strip and the panel all move on the one spring when a card opens
+let lay='';function layout(){const k=[V.w,V.h,S.pan*400].map(Math.round).join()+nar;if(k===lay)return;lay=k;const hh=$('#hero'),cd=$('#card'),p=S.pan;hh.style.transform=nar?'':`translateX(${V.w-W}px)`;
+ cd.style.visibility=p>.002?'visible':'hidden';cd.style.transform=`translate${nar?'Y':'X'}(${((1-p)*102).toFixed(2)}%)`;$('#foot').style.right=(nar?0:380*p)+'px';strip();
+ const tw=hh.offsetWidth,th=208,x1=V.w-(nar?16:24),x0=x1-tw,y1=th;
+ document.documentElement.style.setProperty('--quiet',nar?`linear-gradient(to bottom,transparent ${V.tp-24}px,#000 ${V.tp+26}px)`:`radial-gradient(ellipse ${tw*.95}px ${th*1.02}px at ${x1-tw*.36}px ${th*.4}px,transparent 0%,rgba(0,0,0,.06) 45%,rgba(0,0,0,.8) 84%,#000 100%)`);
+ RIM.forEach(d=>{const n=rimEl[d],w=n.offsetWidth,h=n.offsetHeight;let [x,y]=rimAt(d);x=clamp(x,w/2+6,V.w-w/2-6);if(!nar&&x+w/2>x0-8&&y-h/2<y1){if(x-(x0-12-w/2)<y1+h/2+8-y)x=x0-12-w/2;else y=y1+h/2+8}const lx=244,ly=96;if(!nar&&x-w/2<lx&&y-h/2<ly){if(lx+w/2+8-x<ly+h/2+4-y)x=lx+w/2+8;else y=ly+h/2+4}n.style.transform=`translate(${x-w/2}px,${y-h/2}px)`;n.r=[x,y];n.style.visibility=nar&&p>.1?'hidden':''})}
+const sync=()=>{track.scrollTop=(S.t-START)/GAIN};
+// a long move is one flight that gathers speed and settles, starting from whatever speed the reader already has
+function go(t,spring){S.t=clamp(t,START,END);sync();S.idle=0;const d=S.t-S.cam;S.fly=still||spring||Math.abs(d)<2?null:{a:S.cam,d,v:S.v,n:0,T:clamp(.6+Math.sqrt(Math.abs(d))/60,.7,3)}}
+function land(){if(S.fly){S.fly=null;S.t=clamp(S.cam,START,END);sync()}}
+function play(v){S.play=v&&S.t<END;S.idle=v?9:0;$('#play').innerHTML=S.play?PA:PL;$('#play').setAttribute('aria-label',S.play?'Pause':'Travel back in time')}
+const PL='<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 1v10l8-5z" fill="currentColor"/></svg>',PA='<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg>';
+$('#play').onclick=()=>{const on=!S.play||!!S.sel;if(S.sel)close();if(on&&S.t>=END-2)go(START);play(on)};
+track.addEventListener('scroll',()=>{const t=track.scrollTop*GAIN+START;if(Math.abs(t-S.t)>2.5){S.fly=null;S.t=t;S.idle=0;if(S.sel&&Math.abs(t-by[S.sel].d)>1300)close()}});
+// the reader takes over at once; let go, and the drift eases back in, as the home screen never stands still
+const halt=()=>{land();S.idle=0;$('#hint').classList.add('gone')};track.addEventListener('wheel',halt,{passive:true});track.addEventListener('touchstart',halt,{passive:true});track.addEventListener('touchmove',()=>{S.idle=0},{passive:true});
+['#find','#rim','#foot'].forEach(s=>$(s).addEventListener('wheel',e=>{halt();track.scrollTop+=e.deltaY},{passive:true}));
+// a fad drifting under a still pointer has to light up, so the pointer is tested against each card's drawn place every frame, as on the home screen
+function pick(){if(mx===null)return null;let b=null;for(const f of O){if(f.vis<.5)continue;const z=zOf(f);if(z<-1900)continue;const hw=V.cw*f.s/2+4,hh=f.hgt*f.s/2+4;if(Math.abs(mx-f.sx)<=hw&&Math.abs(my-f.sy)<=hh&&(!b||z>zOf(b)))b=f}return b}
+track.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'){mx=e.clientX;my=e.clientY}});track.addEventListener('pointerleave',()=>{mx=my=null});
+track.addEventListener('click',e=>{mx=e.clientX;my=e.clientY;const f=pick();if(f)open(f.k);else if(S.sel)close();if(nar)mx=my=null});
+const beam={};function paint(dt){const lit=S.sel||S.hot?.k,tk=lit?ties(lit):[],kin=S.sel?new Set([S.sel,...tk.map(t=>other(t,S.sel))]):null,ez=1-Math.exp(-dt*9);
+ for(const k of new Set([...Object.keys(beam),...(lit?[lit]:[])])){const g=beam[k]||0,to=k===lit?1:0;beam[k]=still?to:g+(to-g)*(1-Math.exp(-dt*(to?9:14)));if(!to&&beam[k]<.02)delete beam[k]}
+ for(const f of O){const z=zOf(f),n=f.el,dm=(kin&&!kin.has(f.k)?.22:1)*(S.dom!==null&&!inDom(f,S.dom)?.1:1);if(z<-DEEP||z>NEAR){if(f.vis!==0){f.vis=0;n.style.visibility='hidden';n.style.opacity=0}f.s=0;f.dm=dm;continue}f.dm+=(dm-f.dm)*(still?1:ez);
+  const [x,y,s]=proj(f.u,f.v,z),inn=Math.min(1,(z+DEEP)/(DEEP*.5)),out=1-smooth((z-40)/(NEAR-40));let a=inn*inn*out*lerp(.5,1,clamp((z+2600)/1900,0,1));
+  a*=f.dm;if(f===S.hot||f.k===S.sel)a=Math.max(a,out);
+  f.pop+=((f===S.hot?1.06:1)-f.pop)*Math.min(1,dt*12);f.sx=x;f.sy=y;f.s=s;f.vis=a>.02?a:.02;
+  n.style.transform=`translate3d(${(x-V.cw*s*f.pop/2).toFixed(2)}px,${(y-f.hgt*s*f.pop/2).toFixed(2)}px,0) scale(${(s*f.pop).toFixed(4)})`;n.style.transformOrigin='0 0';n.style.opacity=a.toFixed(3);n.style.visibility='visible'}
+ const d=cv.width/W;c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,Hh);
+ // red joins two fads a dated record names together, however many years apart
+ T.forEach(t=>{const A=by[t.a],B=by[t.b],za=zOf(A),zb=zOf(B),g=Math.max(beam[t.a]||0,beam[t.b]||0),me=g>.02;if(!me&&(Math.max(za,zb)>NEAR||Math.min(za,zb)<-DEEP*.7))return;const p=proj(A.u,A.v,clamp(za,-9000,430)),q=proj(B.u,B.v,clamp(zb,-9000,430)),near=clamp((Math.max(za,zb)+2600)/2000,0,1);let a=near*(lit?.2:.7);if(S.dom!==null)a*=.15;a*=clamp((NEAR-40-Math.max(za,zb))/300,0,1);a=lerp(a,1,g);if(a<.02)return;
+  const x=(p[0]+q[0])/2,y=(p[1]+q[1])/2,ox=x-V.cx,oy=y-V.cy,ol=Math.hypot(ox,oy)||1;c.globalAlpha=a;c.strokeStyle=C.gap;c.lineWidth=1.5+1.1*g;c.beginPath();c.moveTo(p[0],p[1]);c.quadraticCurveTo(x+ox/ol*46,y+oy/ol*46,q[0],q[1]);c.stroke()});
+ // the caught fad reaches for every domain it crossed
+ const f=lit&&by[lit];for(const k in beam){const f=by[k],g=beam[k];if(f.s)[f.h,...f.n2].forEach(q=>{const r=rimEl[q].r;if(!r||nar&&S.pan>.1)return;c.globalAlpha=.9*(k===lit?Math.min(1,g*1.6):g);c.strokeStyle=C[hue(q)];c.lineWidth=q===f.h?2:1.5;c.beginPath();c.moveTo(f.sx,f.sy);const e=k===lit?g:1;c.lineTo(lerp(f.sx,r[0],e),lerp(f.sy,r[1],e));c.stroke()})}c.globalAlpha=1;
+ if(paint.l!==lit||paint.d!==S.dom){paint.l=lit;paint.d=S.dom;RIM.forEach(g=>{rimEl[g].classList.toggle('on',!!f&&inDom(f,g));rimEl[g].classList.toggle('off',!!f&&!inDom(f,g))})}}
+// the year turns like a counter, tied to the place in time; its line of text waits until the year has settled
+$('#yr').innerHTML='<b></b>'.repeat(4);const dig=[...document.querySelectorAll('#yr b')];dig.forEach(b=>b.innerHTML=[0,1,2,3,4,5,6,7,8,9,0].map(n=>`<s>${n}</s>`).join(''));let since=0,said=0,dw=null;
+const fill=y=>{const v=Y[y],n=F.filter(f=>yr(f)===y).length,nw=v.nw.slice(0,2).map(q=>esc(clean(q[0])));said=y;$('#line').innerHTML=nw.length?`On the front pages: ${nw.join('; ')}`:'';$('#nums').innerHTML=`${v.u}% jobless, ${v.i}% inflation<br>${n||'No'} ${n===1?'fad':'fads'} began`};
+// at rest the counter closes on the whole year
+let turn=0;function hero(dt){turn+=((Math.abs(S.v)>30?1:0)-turn)*(1-Math.exp(-dt*9));const y=yearAt(S.cam),n=y-(still||y===Y0?0:turn*smooth(1-(D0[y]+L[y]-S.cam)/Math.min(80,L[y]*.4)));dig.forEach((b,i)=>{const p=10**(3-i),v=Math.floor(n/p)%10+Math.max(0,n%p-(p-1));b.style.transform=`translateY(${(-v*1.12).toFixed(3)}em)`;if(dw)b.style.width=lerp(dw[Math.floor(v)],dw[Math.floor(v)+1]??dw[0],v%1).toFixed(2)+'px'});
+ if(y!==S.y){S.y=y;since=0;$('#yr').setAttribute('aria-label',y);$('#scrub').setAttribute('aria-valuetext',y)}since+=dt;const late=said!==y;$('#hero').classList.toggle('turn',late&&!!said&&!still);if(late&&(still||!said||since>.24&&Math.abs(S.v)<1500))fill(y)}
+// the whole run at once, one dot a fad
+const sc=$('#strip canvas'),sx=sc.getContext('2d');let base=null,SW=0,SH=0;const X=y=>10+(y-Y0+.5)/(Y1-Y0+1)*(SW-20);
+function strip(){const r=$('#strip').getBoundingClientRect(),d=devicePixelRatio||1;SW=r.width;SH=r.height;sc.width=SW*d;sc.height=SH*d;base=document.createElement('canvas');base.width=sc.width;base.height=sc.height;const b=base.getContext('2d');b.scale(d,d);const by0=SH-18,st=Math.min(5.6,(by0-4)/8),rr=Math.min(st*.44,(SW-20)/50*.42);
+ b.strokeStyle=C.border;b.beginPath();b.moveTo(10,by0+1);b.lineTo(SW-10,by0+1);b.stroke();b.font='400 10.5px "DM Mono",monospace';b.fillStyle=C['text-dim'];b.textAlign='center';[1980,1990,2000,2010,2020].forEach(y=>{b.fillText(y,X(y),SH-4)});
+ for(let y=Y0;y<=Y1;y++)F.filter(f=>yr(f)===y).sort((p,q)=>grp[p.h]-grp[q.h]).forEach((f,i)=>{b.fillStyle=C[hue(f.h)];b.beginPath();b.arc(X(y),by0-3-st*(i+.3),rr,0,7);b.fill()})}
+// the strip reads right to left through time, without steps
+const valOf=d=>{const y=yearAt(d),a=y===Y1?START:D0[y];return y+1-clamp((d-a)/(D0[y]+L[y]-a),0,1)},camOf=v=>{const y=clamp(Math.floor(v),Y0,Y1),a=y===Y1?START:D0[y];return lerp(a,D0[y]+L[y],clamp(y+1-v,0,1))};
+function stripNow(){if(!base)return;const d=devicePixelRatio||1,v=valOf(S.cam),x=10+(v-Y0)/(Y1-Y0+1)*(SW-20);if(!S.scrub)$('#scrub').value=v;sx.setTransform(1,0,0,1,0,0);sx.clearRect(0,0,sc.width,sc.height);sx.drawImage(base,0,0);sx.scale(d,d);sx.strokeStyle=C.text;sx.lineWidth=1.4;sx.beginPath();sx.moveTo(x,0);sx.lineTo(x,SH-16);sx.stroke()}
+$('#scrub').oninput=e=>{const t=camOf(+e.target.value);if(S.sel)close();$('#hint').classList.add('gone');go(t,S.scrub>0||Math.abs(t-S.cam)<1200);S.scrub++};$('#scrub').onchange=()=>{S.scrub=0};
+$('#scrub').onkeydown=e=>{const s={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,PageDown:-10,PageUp:10}[e.key];if(s){e.preventDefault();if(S.sel)close();const y=clamp(yearAt(S.t)+s,Y0,Y1);go(y===Y1?START:D0[y]+Math.min(L[y]*.5,90))}};
+const fmt=d=>{const q=String(d).split('-');return new Date(Date.UTC(+q[0],(q[1]||1)-1,q[2]||1)).toLocaleDateString('en-US',{year:'numeric',...(q[1]?{month:'short'}:{}),...(q[2]?{day:'numeric'}:{}),timeZone:'UTC'})};
+function card(f){const i=O.indexOf(f),v=Y[yr(f)],tk=ties(f.k),rel=f.w.map((w,j)=>w&&w!=='none'?`<p>${w[0].toUpperCase()+w.slice(1)} <b style="color:${ink(j)}">${esc(D[j].toLowerCase().replace('tv','TV'))}</b></p>`:'').join(''),p=f.p;
+ $('#card').innerHTML=`<div id="top"><button class="b" data-go="${i-1}" ${i?'':'disabled'}>Newer</button><button class="b" data-go="${i+1}" ${i<O.length-1?'':'disabled'}>Older</button><span class="sp"></span><button class="b sq" data-x aria-label="Close">×</button></div>
+ ${p?`<img id="pic" src="${p.f}" alt="${esc(p.d||f.n)}" style="object-position:50% ${p.o??50}%"><p id="cred">${p.d?esc(p.d)+'. ':''}<a href="${esc(p.u)}">${esc(p.by)}</a>, ${esc(p.l)}</p>`:'<p id="cred">No free picture found</p>'}
+ <h2>${esc(f.n)}</h2><div id="sub">Began ${yr(f)}${f.one?', on one record':''}${f.pk?', peaked '+Math.floor(f.pk):''}${f.ab?', dropped '+Math.floor(f.ab):''}</div>
+ <a class="full" href="analysis.html?fad=${f.k}">Open the full analysis<span aria-hidden="true">→</span></a>
+ ${tk.length?`<div class="sec"><h3>Named with</h3>${tk.map(q=>{const o=by[other(q,f.k)];return `<button class="tie" data-k="${o.k}">${o.p?`<img src="${o.p.f}" alt="">`:''}<span>${esc(o.n)}, ${yr(o)}</span></button><small>“${esc(q.q.replace(/"([^"]*)"/g,'‘$1’').replace(/“([^”]*)”/g,'‘$1’').replace(/ \.\.\. Jul 7, 2020$/,''))}” <a href="${esc(q.u)}">${esc(q.p)}</a>, ${fmt(q.d)}</small>`}).join('')}</div>`:''}
+ <div class="sec"><h3>What it crossed</h3>${rel||'<p>No crossing both coders agree on</p>'}</div>
+ <div class="sec"><h3>The US in ${yr(f)}</h3><p><b>${v.u}%</b> jobless, <b>${v.i}%</b> inflation${v.r?`, <b>${v.r} months</b> of recession`:''}</p>${v.nw.length?`<p>${v.nw.map(n=>esc(clean(n[0]))).join('; ')}<small>New York Times front pages</small></p>`:''}</div>
+ <div class="sec"><h3>The records</h3>${f.src.map(r=>`<p>${esc(r.c)}<small><a href="${esc(r.u)}">${esc(r.p)}</a>, ${fmt(r.d)}</small></p>`).join('')}</div>`;$('#card').scrollTop=0}
+const at=q=>{try{history.replaceState(null,'',location.pathname+q)}catch(_){}};
+function open(k){const f=by[k];S.sel=k;F.forEach(q=>q.el.classList.toggle('sel',q===f));S.dom=null;document.querySelectorAll('.dom').forEach(b=>b.setAttribute('aria-pressed','false'));card(f);document.body.classList.add('op');at('?fad='+k);go(f.d)}
+function close(){S.sel=null;at('');S.idle=0;F.forEach(q=>q.el.classList.remove('sel'));document.body.classList.remove('op');track.focus({preventScroll:true})}
+$('#card').onclick=e=>{const k=e.target.closest('[data-k]'),g=e.target.closest('[data-go]');if(e.target.closest('[data-x]'))close();else if(k)open(k.dataset.k);else if(g&&O[g.dataset.go])open(O[g.dataset.go].k)};
+addEventListener('keydown',e=>{if(e.target.id==='find'){if(e.key==='Escape')e.target.blur();return}if(e.key==='Escape'&&S.sel)close();const st=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(st&&S.sel&&e.target.id!=='scrub'){const n=O[O.indexOf(by[S.sel])+st];if(n)open(n.k)}
+ const q={ArrowDown:240,ArrowUp:-240,PageDown:1100,PageUp:-1100,' ':1100}[e.key];if(q&&e.target!==track&&(e.target===document.body||e.target.classList?.contains('fad'))&&e.key!==' '){e.preventDefault();go(S.t+q,1)}});
+field.addEventListener('focusin',e=>{const f=O.find(q=>q.el===e.target);if(f&&e.target.matches(':focus-visible'))go(f.d-160)});
+$('#fl').innerHTML=[...F].sort((a,b)=>a.n.localeCompare(b.n)).map(f=>`<option value="${esc(f.n)}">`).join('');$('#find').oninput=e=>{const f=F.find(q=>q.n.toLowerCase()===e.target.value.trim().toLowerCase());if(f){e.target.value='';e.target.blur();open(f.k)}};
+const MOON='<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20 15.3463C18.8588 15.9211 17.5694 16.2448 16.2045 16.2448C11.5381 16.2448 7.75524 12.4619 7.75524 7.79556C7.75524 6.43059 8.07892 5.14121 8.6537 4C5.89349 5.3902 4.00003 8.24937 4.00003 11.5508C4.00003 16.2172 7.78288 20 12.4493 20C15.7507 20 18.6098 18.1065 20 15.3463Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',SUN='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 20v1M12 3v1M4 12H3M21 12h-1M6.3 17.7l-.7.7M18.4 5.6l-.7.7M6.3 6.3l-.7-.7M18.4 18.4l-.7-.7"/></svg>';
+// the icon shows where the switch goes, as on the home screen
+function theme(t){t=t==='dark'?'dark':'light';document.documentElement.dataset.theme=t;$('#theme').innerHTML=t==='dark'?SUN:MOON;css();if(W)strip()}$('#theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(t);try{localStorage.setItem('whatthefad_theme',t)}catch(_){}};
+const DRIFT=170;let last=performance.now();function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ S.idle+=dt;const held=S.sel||S.fly||S.idle<2.2||document.activeElement?.matches('.fad:focus-visible,#find');
+ S.mult+=((S.hot?.08:1)-S.mult)*(1-Math.exp(-dt*5));S.dv=S.idle<2.2?0:S.dv+((S.play&&!held?DRIFT:0)-S.dv)*(1-Math.exp(-dt*1.6));
+ if(S.play&&!held){S.t=Math.min(END,S.t+S.dv*S.mult*dt);sync();if(S.t>=END)play(false)}
+ if(still){S.cam=S.t;S.v=0}
+ else if(S.fly){const y=S.fly,T=y.T,n=Math.min(1,(y.n+=dt)/T),V0=y.v*T,a=10*y.d-6*V0,b=-15*y.d+8*V0,e=6*y.d-3*V0;S.cam=y.a+V0*n+a*n**3+b*n**4+e*n**5;S.v=(V0+3*a*n*n+4*b*n**3+5*e*n**4)/T;if(n>=1){S.fly=null;S.cam=S.t;S.v=0}}
+ else [S.cam,S.v]=damp(S.cam,S.v,S.cam+clamp(S.t-S.cam,-1600,1600),9,dt);
+ const pt=S.sel?1:0;if(still||Math.abs(pt-S.pan)<.001&&Math.abs(S.pv)<.01){S.pan=pt;S.pv=0}else [S.pan,S.pv]=damp(S.pan,S.pv,pt,12,dt);view();
+ if(!still&&!nar){const k=1-Math.exp(-dt*3);S.px+=((mx===null?0:(mx-V.cx)*.05)-S.px)*k;S.py+=((my===null?0:(my-V.cy)*.05)-S.py)*k}
+ const h=Math.abs(S.v)>1400?null:pick();if(h!==S.hot){S.hot?.el.classList.remove('hot');h?.el.classList.add('hot');S.hot=h;track.classList.toggle('catch',!!h)}
+ layout();hero(dt);paint(dt);stripNow();requestAnimationFrame(tick)}
+const q=new URLSearchParams(location.search);let th='light';try{th=localStorage.getItem('whatthefad_theme')||th}catch(_){}theme(q.get('theme')||th);size();addEventListener('resize',size);document.fonts?.ready.then(()=>{lay='';size()});play(!still&&!q.get('year')&&!q.get('fad'));if(!still)go(START);
+if(q.get('year')){const y=clamp(+q.get('year'),Y0,Y1);go(D0[y]+60);S.fly=null;S.cam=S.t}if(by[q.get('fad')]){open(q.get('fad'));S.fly=null;S.cam=S.t}if(!q.get('fad'))track.focus({preventScroll:true});requestAnimationFrame(tick);
+window.HS={S,O,by,V:()=>V};
+})();
+</script></body></html>

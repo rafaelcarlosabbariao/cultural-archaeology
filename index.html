@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WhatTheFad? — Reverse Cultural Simulation Engine</title>
+<title>Hindsight — Reverse Cultural Simulation Engine</title>
 <!-- The question mark as the tab mark: olive tile, cream glyph, the same "?" as the landing cursor. -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%234F5728%22/%3E%3Cg transform=%22translate(2 2) scale(1.143)%22 fill=%22none%22 stroke=%22%23F0EDE2%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M9.5 10.5a4.5 4.5 0 1 1 6.4 4.1c-1.6.8-1.9 1.5-1.9 3.1%22 stroke-width=%222.8%22/%3E%3Ccircle cx=%2214%22 cy=%2221.8%22 r=%221.9%22 fill=%22%23F0EDE2%22 stroke=%22none%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +12,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/dist/d3-sankey.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="fads/links.js"></script>
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -780,6 +781,18 @@ html, body {
 }
 
 #memory-btn:hover, #live-btn:hover, #library-btn:hover { color: var(--text); border-color: var(--text-dim); }
+
+/* The way back to All fads, under the report's headline, only for a fad that is in the view. */
+#fads-link {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 14px;
+  color: var(--signal);
+  font-size: 12px;
+  text-underline-offset: 3px;
+}
+#fads-link.on { display: inline-flex; }
 
 #new-search-btn {
   background: none;
@@ -1967,6 +1980,7 @@ html, body {
      Obra Icons, MIT, Copyright 2025 Obra Studio BV. https://icons.obra.studio -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
   <symbol id="oi-menu" viewBox="0 0 24 24" fill="none"><g class="oi-menu"><path class="oi-line" d="M19 12H5" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-line" d="M19 7H5" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-line" d="M19 17H5" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path></g></symbol>
+  <symbol id="oi-fads" viewBox="0 0 24 24" fill="none"><g class="oi-target"><path class="oi-ellipse" d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-line" d="M12 16.5L12 20.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-line" d="M12 3.5L12 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-line" d="M7.5 12L3.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-line" d="M20.5 12L16.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></g></symbol>
   <symbol id="oi-live" viewBox="0 0 24 24" fill="none"><g class="oi-satellite"><path class="oi-vector" d="M13 7L9 3L5 7L9 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-vector" d="M17 11L21 15L17 19L13 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-box" d="M8 12L12 16L18 10L14 6L8 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-vector" d="M16 8L19 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-vector" d="M9 21C9 19.4087 8.36786 17.8826 7.24264 16.7574C6.11742 15.6321 4.5913 15 3 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></g></symbol>
   <symbol id="oi-library" viewBox="0 0 24 24" fill="none"><g class="oi-book"><path class="oi-vector" d="M4 18.5C4 17.837 4.26339 17.2011 4.73223 16.7322C5.20107 16.2634 5.83696 16 6.5 16H19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-vector" d="M6.5 3H19V21H6.5C5.83696 21 5.20107 20.7366 4.73223 20.2678C4.26339 19.7989 4 19.163 4 18.5V5.5C4 4.83696 4.26339 4.20107 4.73223 3.73223C5.20107 3.26339 5.83696 3 6.5 3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></g></symbol>
   <symbol id="oi-simulator" viewBox="0 0 24 24" fill="none"><g class="oi-compass"><path class="oi-ellipse" d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path class="oi-fill" d="M15.5356 8.46451L13.4142 13.4143L8.46448 15.5356L10.5858 10.5858L15.5356 8.46451Z" fill="currentColor"></path></g></symbol>
@@ -1994,6 +2008,11 @@ html, body {
   </button>
   <nav id="landing-menu" aria-label="Site menu">
     <div class="lm-label">New here? Start with what's moving</div>
+    <a class="lm-item" href="fads.html">
+      <svg class="oi"><use href="#oi-fads"/></svg>
+      <span><span class="lm-item-title">All fads</span>
+      <span class="lm-item-desc">Scroll back through time, 2026 to 1977. Catch any fad to open its finished analysis.</span></span>
+    </a>
     <button class="lm-item" data-action="live">
       <svg class="oi"><use href="#oi-live"/></svg>
       <span><span class="lm-item-title">Live trends <span class="lm-tag">start here</span></span>
@@ -2021,7 +2040,7 @@ html, body {
       <span class="lm-item-desc">Long-form specimens. №001: OnlyFans.</span></span>
     </a>
   </nav>
-  <div id="landing-logo">WhatTheFad?</div>
+  <div id="landing-logo">Hindsight</div>
   <div id="landing-tagline">Cultural archaeology. Trace any trend back to its origin.</div>
   <div id="landing-input-wrap">
     <input id="landing-input" type="text" placeholder="Why is aura-farming everywhere?" autocomplete="off">
@@ -2039,7 +2058,7 @@ html, body {
 
 <!-- ═══ TOP BAR ═══ -->
 <div id="top-bar">
-  <div id="logo">WhatTheFad?</div>
+  <div id="logo">Hindsight</div>
   <button id="new-search-btn" title="Start new search">+ New search</button>
   <div id="input-wrap">
     <input id="signal-input" type="text" placeholder="Why is aura-farming everywhere?" autocomplete="off">
@@ -2082,6 +2101,7 @@ html, body {
     <div id="report-content">
       <div id="ungrounded-label">Ungrounded analysis — no live search data</div>
       <div id="one-line"></div>
+      <a id="fads-link" href="fads.html"><svg class="oi"><use href="#oi-fads"/></svg> See it among all fads</a>
       <nav id="report-toc" aria-label="Report sections"></nav>
 
       <div class="report-card" id="card-timeline">
@@ -2390,9 +2410,20 @@ async function persistCulturalEvent(question, data, trendsSeries) {
   }
 }
 
+// Every finished analysis opens on analysis.html. By Library row id where there is one, else from this browser's own copy.
+// index.html?view=old&event=… still shows the earlier view.
+const OLD_VIEW = new URLSearchParams(window.location.search).get('view') === 'old';
+function openAnalysis(question, id) {
+  const p = new URLSearchParams();
+  if (id) p.set('event', id);
+  p.set('q', question);
+  window.location.href = 'analysis.html?' + p;
+}
+
+// Returns a promise for the Library row id, or null when it was only saved in this browser.
 function saveAnalysis(question, data) {
   const analyses = JSON.parse(localStorage.getItem('whatthefad_analyses') || '{}');
-  analyses[question] = { data, timestamp: Date.now() };
+  analyses[question] = { data, timestamp: Date.now(), ungrounded: state.ungrounded };
   localStorage.setItem('whatthefad_analyses', JSON.stringify(analyses));
   refreshMemoryList();
   // Populate Recent Searches cache immediately so the landing page reflects
@@ -2402,8 +2433,8 @@ function saveAnalysis(question, data) {
     signal_type: data?.signal_type || null,
     created_at: new Date().toISOString(),
   });
-  // Fire-and-forget Supabase persistence; localStorage is the offline fallback.
-  persistCulturalEvent(question, data).then((res) => {
+  // localStorage is the offline fallback.
+  return persistCulturalEvent(question, data).then((res) => {
     if (res?.id) {
       console.log('[whatthefad] saved to Supabase as event #' + res.id);
       writeRecentCache({
@@ -2413,6 +2444,7 @@ function saveAnalysis(question, data) {
         created_at: new Date().toISOString(),
       });
     }
+    return res?.id || null;
   });
 }
 
@@ -2443,7 +2475,10 @@ function refreshMemoryList() {
       const q = el.dataset.q;
       const a = getAnalyses()[q];
       if (a) {
+        if (!OLD_VIEW) { openAnalysis(q); return; }
         document.getElementById('signal-input').value = q;
+        state.query = q;
+        state.eventId = null;
         state.ungrounded = false;
         renderReport(a.data);
         document.getElementById('memory-dropdown').classList.remove('open');
@@ -2520,7 +2555,7 @@ async function braveSearch(signal) {
 // ══════════════════════════════════════════════
 // CLAUDE API — SYSTEM PROMPT
 // ══════════════════════════════════════════════
-const SYSTEM_PROMPT = `You are "WhatTheFad?" — a reverse cultural simulation engine. You perform cultural archaeology: given a natural language question about a cultural trend, behavior, or shift, you trace it backward through time to explain when it appeared, how it spread, why it moved the way it did, and what socioeconomic conditions made the ground fertile.
+const SYSTEM_PROMPT = `You are "Hindsight" — a reverse cultural simulation engine. You perform cultural archaeology: given a natural language question about a cultural trend, behavior, or shift, you trace it backward through time to explain when it appeared, how it spread, why it moved the way it did, and what socioeconomic conditions made the ground fertile.
 
 THE SEMIOTIC METHOD — NON-NEGOTIABLE THREE MOVES
 
@@ -2696,7 +2731,7 @@ IMPORTANT:
 - Include at least 5 event_log entries at different time positions
 - Include at least 5 related_terms
 - Both counter_signal.within_frame.strength_pct and counter_signal.exit.strength_pct should be 0-100
-- pull_quote must express the gap_reframe, not sympathize with the phenomenon. Adversarial posture to the sign is the WhatTheFad? voice. A sympathetic pull quote means move three was not completed
+- pull_quote must express the gap_reframe, not sympathize with the phenomenon. Adversarial posture to the sign is the Hindsight voice. A sympathetic pull quote means move three was not completed
 - implications is required. All three audiences (strategist, creator, researcher) get one paragraph each, written as a directive — what to DO with this insight. The strategist paragraph must point at a positioning move grounded in the gap_reframe, not paraphrase the gap. The creator paragraph must commit to either the within-frame backlash or the exit move as the more interesting bet for durable audience, with reasoning. The researcher paragraph must name a single leading indicator to watch — a specific behavior, signal, or population whose movement will mark the next phase
 - semiotic_stages MUST have exactly 6 entries in order: seed, subculture, crossover, mainstream, parody, revival. Each entry needs signifier (the observable form), signified (what it denotes at that stage), and myth (the connotation that hardens — use "—" only for the seed stage where no myth has accreted yet). The signs MUST MUTATE across stages; copying the same signifier across rows is a bug.
 - opposition_axes MUST have 3–4 entries. Each "values" array is exactly 6 numbers in [-1, 1], one per stage, representing Saussurean drift. Pick axes specific to the phenomenon (not generic filler). The values should tell a story: something meaningful happens between seed and revival.
@@ -2855,9 +2890,13 @@ async function analyze(question) {
     badge.textContent = sType;
     badge.style.display = 'inline-block';
 
-    renderReport(data);
+    // On the analysis side, go to the finished page once it is saved. In the simulator, stay: the Analysis button opens it.
+    const reading = !OLD_VIEW && document.getElementById('app').getAttribute('data-mode') === 'analysis';
+    if (!reading) renderReport(data);
     pushSimulatorTrend(data, question);
-    saveAnalysis(question, data);
+    const saved = saveAnalysis(question, data);
+    saved.then((id) => { state.eventId = id; });
+    if (reading) openAnalysis(question, await Promise.race([saved, new Promise((r) => setTimeout(() => r(null), 6000))]));
   } catch (e) {
     showState('error');
     document.getElementById('error-msg').textContent = e.message;
@@ -3013,6 +3052,7 @@ function submitQuery(question, opts = {}) {
   const q = (question || '').trim();
   if (!q) return;
   state.query = q;
+  state.eventId = opts.rehydrateId || null;
   const input = document.getElementById('signal-input');
   if (input) input.value = q;
   // Show the sim in loading state — the dynamic trend arrives once analysis
@@ -3037,7 +3077,17 @@ function pushSimulatorTrend(data, question) {
 // ══════════════════════════════════════════════
 // RENDER REPORT
 // ══════════════════════════════════════════════
+// A fad that is also in All fads gets a link to its place there.
+function linkAllFads() {
+  const L = window.HINDSIGHT_LINKS || { id: {}, q: {} };
+  const key = L.id[state.eventId] || L.q[(state.query || '').trim().toLowerCase()];
+  const link = document.getElementById('fads-link');
+  link.classList.toggle('on', !!key);
+  if (key) link.href = 'fads.html?fad=' + encodeURIComponent(key);
+}
+
 function renderReport(data) {
+  linkAllFads();
   showState('report');
   state.data = data;
   state.conceptTooltips = data.concept_tooltips || {};
@@ -4706,7 +4756,10 @@ document.getElementById('signal-input').addEventListener('keydown', (e) => {
 });
 
 document.getElementById('mode-sim-btn').addEventListener('click',     () => setMode('simulation'));
-document.getElementById('mode-analysis-btn').addEventListener('click', () => setMode('analysis'));
+document.getElementById('mode-analysis-btn').addEventListener('click', () => {
+  if (state.data && state.query && !OLD_VIEW) { openAnalysis(state.query, state.eventId); return; }
+  setMode('analysis');
+});
 
 document.getElementById('scrubber').addEventListener('input', (e) => {
   stopPlayback();
@@ -4822,7 +4875,7 @@ document.getElementById('graph-export').addEventListener('click', () => {
     canvas.toBlob((pngBlob) => {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(pngBlob);
-      a.download = `whatthefad-graph-${Date.now()}.png`;
+      a.download = `hindsight-graph-${Date.now()}.png`;
       a.click();
       URL.revokeObjectURL(a.href);
     }, 'image/png');
@@ -5562,6 +5615,7 @@ async function loadLibrary() {
 }
 
 async function rehydrateAnalysisFromCache(id, question) {
+  if (!OLD_VIEW) { openAnalysis(question, id); return; }
   if (!sb) return;
   try {
     const { data, error } = await sb
@@ -5586,6 +5640,7 @@ async function rehydrateAnalysisFromCache(id, question) {
 }
 
 function rehydrateFromLibrary(id, question) {
+  if (!OLD_VIEW) { openAnalysis(question, id); return; }
   if (!sb) return;
   closeLibrary();
   if (!document.getElementById('app').classList.contains('active')) {
@@ -5894,7 +5949,11 @@ document.getElementById('dispatch-btn').addEventListener('click', () => {
   const params = new URLSearchParams(window.location.search);
   const q = (params.get('q') || '').trim();
   if (!q) return;
+  // A finished analysis in the Library, by row id. No key needed.
+  const event = params.get('event');
+  if (event && /^\d+$/.test(event) && sb) { rehydrateFromLibrary(event, q); return; }
   const cached = getAnalyses()[q];
+  if (cached && !OLD_VIEW) { openAnalysis(q); return; }
   if (cached) {
     document.getElementById('landing').classList.add('hidden');
     document.getElementById('app').classList.add('active');

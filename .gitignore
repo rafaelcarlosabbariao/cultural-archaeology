@@ -9,3 +9,8 @@ supabase/.branches/
 
 # Third-party reference material — keep out of the repo
 docs/*.pdf
+
+# All fads, the full set: pictures not cleared for publishing (32 noncommercial, 3 no-derivatives, 1 fair use) and
+# New York Times index data. This repo is public, so it stays out; scripts/fads-public-cut.mjs writes the cut that ships.
+# .gitignore does not keep it out of a Netlify CLI deploy, which uploads the folder. Deploy by pushing main.
+fads/full/

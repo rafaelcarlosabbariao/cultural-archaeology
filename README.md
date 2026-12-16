@@ -1,10 +1,10 @@
-# WhatTheFad?
+# Hindsight
 
 **A cultural archaeology engine.** Ask why a trend exists — *Why is everyone drinking raw milk? Since when is "cringe" a weapon?* — and it traces the phenomenon backward through time: when it appeared, how it spread, what socioeconomic conditions made the ground fertile, and what the trend actually signals versus what it promises.
 
 **Live:** [whatthefad.netlify.app](https://whatthefad.netlify.app)
 
-![WhatTheFad? landing — the trend archive streaming past in 3D](docs/media/landing-dark.jpg)
+![Hindsight landing — the trend archive streaming past in 3D](docs/media/landing-dark.jpg)
 
 ## The method
 
@@ -21,6 +21,8 @@ The output is adversarial to the sign, not sympathetic to it. A flattering read 
 | Surface | Path | What it does |
 |---|---|---|
 | **Analyst view** | `index.html` | Full excavation: adoption timeline, diffusion graph (Sankey / timeline / influence matrix), cellular-automata spread simulation, five-lens disciplinary report. The landing menu (top-left) opens **Live** first: what is trending now, every card a question |
+| **All fads** | `fads.html` | Every dated fad on one flight back through time, 2026 to 1977, built on the landing field: depth is the year, a card's direction is the domain it began in, red lines join fads a dated record names together. Each card opens its analysis (`analysis.html?fad=<key>`), and that analysis links back to the fad's place in the view |
+| **Analysis** | `analysis.html` | Every finished analysis, from All fads, the Library, recent searches or a new question. A dated fad shows its sourced records first (years across, parts of culture down), then Claude's reading from seed to revival; both figures light up in time order as the reader moves across them. `index.html?view=old&event=<id>` still opens the earlier view |
 | **Dispatch** | `dispatch.html` | The same analysis re-rendered as a readable editorial brief — copy-linkable, printable, exportable as Markdown |
 | **Simulator** | `cultural-simulator.html` | Standalone CA diffusion sandbox |
 | **Positioning Audit** | `audit/` | Evidence-first brand-positioning pipeline (v0.1): excavate → trace → retrodict → present, every claim bound to receipt IDs |
@@ -95,6 +97,8 @@ Category pigments (signal / counter / platform / science / cultural) are fixed p
 ```
 index.html                 analyst app (single file: styles, prompts, engine)
 dispatch.html              editorial view
+fads.html                  All fads: the flight through time
+fads/                      its data, figures, links to the Library and openly licensed pictures
 cultural-simulator.html    CA sandbox
 audit/                     positioning-audit pipeline (css/js/demo)
 stories/                   long-form report specimens

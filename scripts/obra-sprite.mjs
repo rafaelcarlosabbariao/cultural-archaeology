@@ -24,6 +24,7 @@ const STROKE = 1.5;                       // the site's hairline weight
 // symbol id → Obra component name. Keep this list small and deliberate.
 const ICONS = {
   menu:      'Menu',
+  fads:      'Target',
   live:      'Satellite',
   library:   'Book',
   simulator: 'Compass',

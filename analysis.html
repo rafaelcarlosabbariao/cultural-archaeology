@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hindsight: analysis</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%234F5728%22/%3E%3Cg transform=%22translate(2 2) scale(1.143)%22 fill=%22none%22 stroke=%22%23F0EDE2%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M9.5 10.5a4.5 4.5 0 1 1 6.4 4.1c-1.6.8-1.9 1.5-1.9 3.1%22 stroke-width=%222.8%22/%3E%3Ccircle cx=%2214%22 cy=%2221.8%22 r=%221.9%22 fill=%22%23F0EDE2%22 stroke=%22none%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="fads/figures.css">
+<style>
+/* One fad, read top to bottom. The card caught in All fads stays beside the text. Space and type do the sorting; the two figures sit on paper plates (fads/figures.css).
+   Tokens are index.html's. */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--font-display:'Playfair Display',Georgia,serif;--font-mono:'DM Mono','Courier New',monospace}
+[data-theme="light"]{--bg:#F0EDE2;--fash:#4F5728;--text:#1A1A17;--text-dim:#65645B;--surface:#E6E2D2;--border:#C8C2AD;--signal:#4F5728;--counter:#1A6EA8;--science:#7048C0;--social:#C45C1A;--economic:#C49A12;--cultural:#1D9E75;--gap:#B23A48}
+[data-theme="dark"]{--bg:#1B150D;--fash:#D8CBA8;--text:#F2EEE4;--text-dim:#B8AC97;--surface:#241D13;--border:#3A3025;--signal:#5FA891;--counter:#6E86E0;--science:#9B7EE0;--social:#D96A48;--economic:#D9A94E;--cultural:#2E9C74;--gap:#D97781}
+html{scroll-behavior:smooth;scroll-padding-top:28px}
+body{background:var(--bg);color:var(--text);font:400 14px/1.75 var(--font-mono)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--border);text-decoration-thickness:1px}a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:2px}
+header{display:flex;align-items:center;gap:20px;padding:18px 24px}
+#logo{font:700 26px/1 var(--font-display);letter-spacing:-.5px;color:var(--signal);text-decoration:none}
+#find{width:210px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 13px;font:13px/1.6 var(--font-mono);color:inherit;outline:none}#find:focus{border-color:var(--signal)}#find::placeholder{color:var(--text-dim);opacity:1}
+#theme{margin-left:auto;width:32px;height:32px;background:none;border:1px solid var(--border);border-radius:4px;color:var(--text-dim);cursor:pointer;display:grid;place-items:center}#theme:hover{color:var(--text)}
+main{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0 52px;max-width:1440px;margin:34px auto 0;padding:0 24px 120px}
+aside{position:sticky;top:28px;align-self:start}
+#card{display:block;border:1.5px solid var(--c);border-radius:4px;overflow:hidden;background:var(--bg)}
+#card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+#card span{display:block;margin:10px 13px 12px;font-size:17px;font-weight:500;line-height:1.24;text-transform:uppercase;letter-spacing:.2px}#card i{font-style:normal;color:color-mix(in srgb,var(--c) 72%,var(--text))}
+#cred{font-size:11px;line-height:1.5;color:var(--text-dim);margin:8px 0 22px}
+nav{display:grid;gap:5px;font-size:13px}nav a{text-decoration:none;color:var(--text-dim)}nav a:hover,nav a.on{color:var(--text)}
+#back{display:inline-block;margin-top:22px;font-size:13px;color:var(--signal)}
+h1{font:700 56px/1.04 var(--font-display);letter-spacing:-1.4px;color:var(--signal);text-wrap:balance}
+#dek{max-width:760px;font:italic 400 23px/1.42 var(--font-display);margin:16px 0 0;text-wrap:pretty}
+section{margin-top:64px}
+h2{font:700 27px/1.2 var(--font-display);letter-spacing:-.4px;margin-bottom:16px}
+section p{max-width:66ch}section p+p{margin-top:12px}.dim{color:var(--text-dim)}
+.step{display:grid;grid-template-columns:110px 1fr;gap:0 18px;padding:7px 0}.step b,.who b{font-weight:500}.step time{color:var(--text-dim)}.step,.two,details>div{max-width:760px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}.two h3{font:italic 400 18px/1.4 var(--font-display);margin-bottom:6px;color:var(--text-dim)}
+.who+.who{margin-top:16px}
+.tie{display:grid;grid-template-columns:64px 1fr;gap:0 16px;align-items:start;margin-top:18px}.tie img{width:64px;height:64px;object-fit:cover;border-radius:4px;border:1.5px solid var(--gap)}.tie a b{font:italic 400 18px/1.3 var(--font-display)}.tie small{display:block;font-size:12px;line-height:1.6;color:var(--text-dim)}
+#turn{max-width:760px;margin-top:84px;padding-top:26px;border-top:1px solid var(--border);color:var(--text-dim)}#turn+section{margin-top:36px}#turn.first{margin-top:26px;padding-top:0;border:0}h1.q{font-size:44px;max-width:22ch}
+details{margin-top:64px}summary{font:700 27px/1.2 var(--font-display);letter-spacing:-.4px;cursor:pointer;list-style:none;display:flex;gap:12px;align-items:baseline}summary::-webkit-details-marker{display:none}summary::after{content:'+';font:400 20px/1 var(--font-mono);color:var(--text-dim)}details[open] summary::after{content:'−'}details>div{margin-top:16px}details h3{font:italic 400 18px/1.4 var(--font-display);margin:18px 0 2px}
+#err{margin-top:60px}
+@media(max-width:1000px){header{padding:14px 16px;gap:12px}#logo{font-size:22px}#find{width:150px}main{display:block;margin-top:8px;padding:0 16px 80px}aside{position:static;margin-bottom:26px}nav{display:none}#cred{margin-bottom:0}#back{margin-top:10px}h1{font-size:40px;letter-spacing:-.8px}#dek{font-size:19px}section,details{margin-top:48px}h2,summary{font-size:23px}.two{grid-template-columns:1fr}.two div+div{margin-top:16px}.step{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+<header><a id="logo" href="index.html">Hindsight</a><input id="find" list="fl" placeholder="Find a fad" aria-label="Find a fad" autocomplete="off"><datalist id="fl"></datalist><button id="theme" aria-label="Switch appearance"></button></header>
+<main><aside><div id="card"></div><p id="cred"></p><nav aria-label="On this page"></nav><a id="back" href="fads.html">See it among all fads</a></aside><article><h1></h1><p id="dek"></p><div id="body"></div></article></main>
+<script src="fads/links.js"></script><script src="fads/data.js"></script><script src="fads/records.js"></script><script src="fads/marks.js"></script><script src="fads/figures.js"></script>
+<script>
+(async()=>{
+const $=s=>document.querySelector(s),D=window.HINDSIGHT_FADS||{f:[],t:[],y:{},d:[]},R=window.HINDSIGHT_RECORDS||{},LK=window.HINDSIGHT_LINKS||{id:{},q:{}},q=new URLSearchParams(location.search),by=Object.fromEntries(D.f.map(f=>[f.k,f]));
+// which analysis: ?fad=, else ?event= (a Library row), else ?q= (a question saved in this browser). f is null when no dated records exist for it.
+const ask=(q.get('q')||'').trim(),row=/^\d+$/.test(q.get('event')||'')?q.get('event'):null;let local=null;if(!row&&ask)try{local=JSON.parse(localStorage.getItem('whatthefad_analyses')||'{}')[ask]||null}catch(_){}
+const f=by[q.get('fad')]||by[LK.id[row]]||(row?null:by[LK.q[ask.toLowerCase()]])||(row||ask?null:by.labubu)||null,r=f?R[f.k]:null,ev=row||(local?null:f&&f.e);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),cap=s=>s?s[0].toUpperCase()+s.slice(1):'',plain=s=>esc(String(s??'').replace(/^~/,''));
+const HUE=['counter','cultural','cultural','social','fash','science','science','economic','science','economic','social','fash'],hue=d=>`var(--${HUE[d]})`,name=f=>cap(f.n),yr=f=>Math.floor(f.x);
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],when=s=>{const [y,m,d]=String(s).split('-');return (m?MON[m-1]+(d?' '+ +d+',':'')+' ':'')+y},span=(a,b)=>{const [y,m]=String(a).split('-'),[z,n]=String(b).split('-');return a===b?when(a):y===z?(m&&n&&m!==n?MON[m-1]+' to '+MON[n-1]+' '+y:m&&n?MON[m-1]+' '+y:y):y+' to '+z},num=s=>{const [y,m,d]=String(s).split('-').map(Number);return y+(m?(m-1)/12+(d?(d-1)/365:1/24):.5)};
+// appearance, shared with the rest of the site
+const ic={light:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20 15.3463C18.8588 15.9211 17.5694 16.2448 16.2045 16.2448C11.5381 16.2448 7.75524 12.4619 7.75524 7.79556C7.75524 6.43059 8.07892 5.14121 8.6537 4C5.89349 5.3902 4.00003 8.24937 4.00003 11.5508C4.00003 16.2172 7.78288 20 12.4493 20C15.7507 20 18.6098 18.1065 20 15.3463Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',dark:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 20v1M12 3v1M4 12H3M21 12h-1M6.3 17.7l-.7.7M18.4 5.6l-.7.7M6.3 6.3l-.7-.7M18.4 18.4l-.7-.7"/></svg>'};
+const theme=t=>{document.documentElement.dataset.theme=t;$('#theme').innerHTML=ic[t]};let t0='light';try{t0=localStorage.getItem('whatthefad_theme')||t0}catch(_){}theme((q.get('theme')||t0)==='dark'?'dark':'light');
+$('#theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(t);try{localStorage.setItem('whatthefad_theme',t)}catch(_){}};
+$('#fl').innerHTML=[...D.f].sort((a,b)=>name(a).localeCompare(name(b))).map(x=>`<option value="${esc(name(x))}">`).join('');$('#find').oninput=e=>{const x=D.f.find(x=>x.n.toLowerCase()===e.target.value.trim().toLowerCase());if(x)location.href='analysis.html?fad='+x.k};
+// the card, as it flew past
+if(f){$('#card').style.setProperty('--c',hue(f.h));$('#card').innerHTML=(f.p?`<img src="${f.p.f}" alt="${esc(f.p.d||name(f))}" style="object-position:50% ${f.p.o??50}%">`:'')+`<span><i>’${String(yr(f)).slice(2)}</i> ${esc(f.n)}</span>`;
+$('#cred').innerHTML=f.p?`${f.p.d?esc(f.p.d)+'. ':''}<a href="${esc(f.p.u)}">${esc(f.p.by)}</a>, ${esc(f.p.l)}`:'';$('#back').href='fads.html?fad='+f.k;$('h1').textContent=name(f);document.title=name(f)+', Hindsight';}else{$('#card').remove();$('#cred').remove();$('#back').textContent='See all fads';$('h1').className='q';$('h1').textContent=ask;document.title=(ask||'Analysis')+', Hindsight'}
+const B=$('#body'),add=(id,h,html)=>{B.insertAdjacentHTML('beforeend',`<section id="${id}"><h2>${h}</h2>${html}</section>`)};
+// ---- what the records say
+const F=window.HINDSIGHT_FIGURES,figs=[],plate=(id,nav,draw)=>{B.insertAdjacentHTML('beforeend',`<section id="${id}" data-nav="${nav}"><div class="fw"><div class="rm"></div></div></section>`);const el=B.lastElementChild,h=el.querySelector('.rm');if(draw(h)===false)el.remove();else figs.push(()=>draw(h))};
+await Promise.all(['400 16px "EB Garamond"','italic 400 16px "EB Garamond"','600 13px "Schibsted Grotesk"'].map(x=>document.fonts.load(x).catch(()=>{})));
+if(f)plate('when','Where and when',h=>F.years(h,name(f),f,r,window.HINDSIGHT_MARKS[f.k],{num,span,when}));
+const ties=f?D.t.filter(t=>t.a===f.k||t.b===f.k):[],curl=s=>s.replace(/"([^"]*)"/g,'‘$1’').replace(/“([^”]*)”/g,'‘$1’').replace(/ \.\.\. Jul 7, 2020$/,'');
+if(ties.length)add('touched','Named alongside',`${ties.map(t=>{const o=by[t.a===f.k?t.b:t.a];return `<div class="tie">${o.p?`<img src="${o.p.f}" alt="">`:'<span></span>'}<div><a href="analysis.html?fad=${o.k}"><b>${esc(name(o))}</b></a>, ${yr(o)}<small>“${esc(curl(t.q))}” <a href="${esc(t.u)}">${esc(t.p)}</a>, ${when(t.d)}</small></div></div>`}).join('')}`);
+// ---- the model's reading
+let A=local&&local.data;if(!A)try{if(!ev)throw new Error('this question isn’t saved in this browser');const u='https://ylqrjtdgcmpuddzforpn.supabase.co',k='sb_publishable_UGQkm-f3QQsA__xMSo0BfA_4VRsz7AR';const {data,error}=await window.supabase.createClient(u,k).from('cultural_events').select('question,full_analysis').eq('id',ev).single();if(error)throw error;A=data.full_analysis;if(!f){$('h1').textContent=data.question;document.title=data.question+', Hindsight'}}catch(e){B.insertAdjacentHTML('beforeend',`<p id="err">The written analysis didn’t load (${esc(e.message||e)}). Reload to try again.</p>`)}
+if(A){$('#dek').textContent=A.one_line||'';const sem=A.semiotic_analysis||{},gap=sem.gap_exposed||{},an=A.socioeconomic_anchor||{},v=A.virality_mechanism||{},w=A.framework_analysis||{},cs=A.counter_signal||{},Y=f?D.y[yr(f)]:null;
+ B.insertAdjacentHTML('beforeend',f?`<p id="turn">The dates, reports and quotes above come from records. The sentence under the title, and everything from here on, is a reading Claude wrote${r.m==='model'?'':' from one encyclopedia article'}, with no sources attached.</p>`:`<p id="turn" class="first">No dated records have been gathered for this one. Everything here is a reading Claude wrote, with no sources attached.${local&&local.ungrounded?' It was written without a web search.':''}</p>`);
+ plate('stages','Seed to revival',h=>F.stages(h,f?name(f):'',A));
+ if((A.diffusion_path||[]).length)add('spread','How it spread',A.diffusion_path.map(s=>`<div class="step"><time>${plain(s.date)}</time><div><b>${esc(s.demographic)}</b>, ${esc(s.platform)}<div class="dim">${esc(s.description)}</div></div></div>`).join(''));
+ add('why','Why then',`${an.primary?`<p>${esc(an.primary)}</p>`:''}${an.evidence?`<p>${esc(an.evidence)}</p>`:''}${Y?`<p class="dim">In ${yr(f)} US unemployment was ${Y.u}% and inflation ${Y.i}%, from the Federal Reserve’s data.</p>`:''}`);
+ if(gap.sign_promise||gap.system_delivery)add('gap','What it promised, what it gave',`${sem.sign_decoded?`<p style="margin-bottom:22px">${esc(sem.sign_decoded)}</p>`:''}<div class="two"><div><h3>Promised</h3><p>${esc(gap.sign_promise)}</p></div><div><h3>Gave</h3><p>${esc(gap.system_delivery)}</p></div></div>`);
+ const c=(cs.within_frame||cs.exit?[cs.within_frame,cs.exit]:[cs]).filter(x=>x&&x.name);if(c.length)add('against','Who pushed back',c.map(x=>`<p class="who"><b>${esc(x.name)}.</b> ${esc(x.description)}</p>`).join(''));
+ const th=[['How it caught on',v.scientific_basis],['Networks',w.network_science],['Contagion',w.social_contagion],['Crowds',w.statistical_physics],['Individual choices',w.behavioral_micromotives],['Simulation',w.generative_social_science]].filter(x=>x[1]);if(th.length)B.insertAdjacentHTML('beforeend',`<details id="theory"><summary>The theory behind this</summary><div>${th.map(([h,p])=>`<h3>${h}</h3><p>${esc(p)}</p>`).join('')}</div></details>`);}
+const S=[...document.querySelectorAll('#body>section,#body>details')];$('nav').innerHTML=S.map(s=>`<a href="#${s.id}">${esc(s.dataset.nav||s.querySelector('h2,summary').textContent)}</a>`).join('');
+const spy=()=>{const i=S.findLastIndex(s=>s.getBoundingClientRect().top<innerHeight*.4);document.querySelectorAll('nav a').forEach((a,j)=>a.classList.toggle('on',j===i))};addEventListener('scroll',spy,{passive:true});spy();let iw=innerWidth,rt;addEventListener('resize',()=>{if(innerWidth!==iw){iw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>figs.forEach(d=>d()),150)}});window.READY=true;
+})();
+</script></body></html>
