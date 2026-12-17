@@ -24,9 +24,11 @@ The output is adversarial to the sign, not sympathetic to it. A flattering read 
 | **All fads** | `fads.html` | Every dated fad on one flight back through time, 2026 to 1977, built on the landing field: depth is the year, a card's direction is the domain it began in, red lines join fads a dated record names together. Each card opens its analysis (`analysis.html?fad=<key>`), and that analysis links back to the fad's place in the view |
 | **Analysis** | `analysis.html` | Every finished analysis, from All fads, the Library, recent searches or a new question. A dated fad shows its sourced records first (years across, parts of culture down), then Claude's reading from seed to revival; both figures light up in time order as the reader moves across them. A question nobody has asked yet is written on this page (`engine.js`: keys, search, the Claude call, saving). `index.html?view=old&event=<id>` still opens the earlier view |
 | **Dispatch** | `dispatch.html` | The same analysis re-rendered as a readable editorial brief — copy-linkable, printable, exportable as Markdown |
-| **Simulator** | `cultural-simulator.html` | Standalone CA diffusion sandbox |
-| **Positioning Audit** | `audit/` | Evidence-first brand-positioning pipeline (v0.1): excavate → trace → retrodict → present, every claim bound to receipt IDs |
-| **Reports** | `stories/` | Long-form specimens (№001: OnlyFans) |
+| **Simulator** | `cultural-simulator.html` | Off since 2026-12-17. Standalone CA diffusion sandbox |
+| **Positioning Audit** | `audit/` | Off since 2026-12-17. Evidence-first brand-positioning pipeline (v0.1): excavate → trace → retrodict → present, every claim bound to receipt IDs |
+| **Reports** | `stories/` | Off since 2026-12-17. Long-form specimens (№001: OnlyFans) |
+
+The three marked off are out of the menu and their addresses lead home (`netlify.toml`); the files stay here.
 
 <p>
   <img src="docs/media/analysis-light.jpg" width="49%" alt="Analyst view, parchment theme">

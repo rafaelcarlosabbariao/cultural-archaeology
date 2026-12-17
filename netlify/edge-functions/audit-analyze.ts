@@ -110,7 +110,11 @@ const CORS = {
   "Access-Control-Allow-Headers": "Content-Type",
 };
 
+// The Positioning Audit is switched off (2026-12-17; see netlify.toml). Set to false to bring it back.
+const OFF: boolean = true;
+
 export default async (request: Request) => {
+  if (OFF) return Response.json({ error: "off" }, { status: 410, headers: CORS });
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (request.method !== "POST") {
     return Response.json({ error: "POST only" }, { status: 405, headers: CORS });

@@ -10,3 +10,27 @@
   [headers.values]
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
+
+# Off since 2026-12-17: the site is for exploring fads only. The Simulator, Positioning Audit and Reports files stay in
+# the repo; their addresses lead home. To bring one back: delete its rules here and restore its menu item in index.html
+# (the audit also has a switch at the top of netlify/edge-functions/audit-analyze.ts).
+[[redirects]]
+  from = "/cultural-simulator.html"
+  to = "/"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/cultural-simulator"
+  to = "/"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/audit/*"
+  to = "/"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/stories/*"
+  to = "/"
+  status = 302
+  force = true
