@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hindsight — Reverse Cultural Simulation Engine</title>
+<title>WhatTheFad? — Reverse Cultural Simulation Engine</title>
 <!-- The question mark as the tab mark: olive tile, cream glyph, the same "?" as the landing cursor. -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%234F5728%22/%3E%3Cg transform=%22translate(2 2) scale(1.143)%22 fill=%22none%22 stroke=%22%23F0EDE2%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M9.5 10.5a4.5 4.5 0 1 1 6.4 4.1c-1.6.8-1.9 1.5-1.9 3.1%22 stroke-width=%222.8%22/%3E%3Ccircle cx=%2214%22 cy=%2221.8%22 r=%221.9%22 fill=%22%23F0EDE2%22 stroke=%22none%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -148,6 +148,19 @@ html, body {
   text-align: center;
 }
 
+#landing-fads {
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--signal);
+  background: var(--bg);
+  padding: 6px 12px;
+  border-radius: 8px;
+  text-underline-offset: 5px;
+}
+#landing-fads:hover { text-decoration-thickness: 2px; }
+#landing-fads:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
+
 /* ── 3D trend field (landing background) ─────────────────────
    Pop-culture trend chips fly out of the deep toward the viewer,
    as if the archive is streaming past while you move forward.
@@ -241,7 +254,8 @@ html, body {
 #landing > #landing-logo,
 #landing > #landing-tagline,
 #landing > #landing-input-wrap,
-#landing > #landing-hint {
+#landing > #landing-hint,
+#landing > #landing-fads {
   position: relative;
   z-index: 2;
 }
@@ -2040,12 +2054,13 @@ html, body {
       <span class="lm-item-desc">Long-form specimens. №001: OnlyFans.</span></span>
     </a>
   </nav>
-  <div id="landing-logo">Hindsight</div>
+  <div id="landing-logo">WhatTheFad?</div>
   <div id="landing-tagline">Cultural archaeology. Trace any trend back to its origin.</div>
   <div id="landing-input-wrap">
     <input id="landing-input" type="text" placeholder="Why is aura-farming everywhere?" autocomplete="off">
   </div>
   <div id="landing-hint">Press Enter to begin excavation &mdash; catch a trend as it flies past &mdash; or open the menu to see what's trending now</div>
+  <a id="landing-fads" href="fads.html">See all fads, 2026 to 1977</a>
 
   <div id="landing-controls">
     <button id="landing-theme-btn" title="Toggle light/dark mode"><svg class="oi"><use href="#oi-moon"/></svg></button>
@@ -2058,7 +2073,7 @@ html, body {
 
 <!-- ═══ TOP BAR ═══ -->
 <div id="top-bar">
-  <div id="logo">Hindsight</div>
+  <div id="logo">WhatTheFad?</div>
   <button id="new-search-btn" title="Start new search">+ New search</button>
   <div id="input-wrap">
     <input id="signal-input" type="text" placeholder="Why is aura-farming everywhere?" autocomplete="off">
@@ -2555,7 +2570,7 @@ async function braveSearch(signal) {
 // ══════════════════════════════════════════════
 // CLAUDE API — SYSTEM PROMPT
 // ══════════════════════════════════════════════
-const SYSTEM_PROMPT = `You are "Hindsight" — a reverse cultural simulation engine. You perform cultural archaeology: given a natural language question about a cultural trend, behavior, or shift, you trace it backward through time to explain when it appeared, how it spread, why it moved the way it did, and what socioeconomic conditions made the ground fertile.
+const SYSTEM_PROMPT = `You are "WhatTheFad?" — a reverse cultural simulation engine. You perform cultural archaeology: given a natural language question about a cultural trend, behavior, or shift, you trace it backward through time to explain when it appeared, how it spread, why it moved the way it did, and what socioeconomic conditions made the ground fertile.
 
 THE SEMIOTIC METHOD — NON-NEGOTIABLE THREE MOVES
 
@@ -2731,7 +2746,7 @@ IMPORTANT:
 - Include at least 5 event_log entries at different time positions
 - Include at least 5 related_terms
 - Both counter_signal.within_frame.strength_pct and counter_signal.exit.strength_pct should be 0-100
-- pull_quote must express the gap_reframe, not sympathize with the phenomenon. Adversarial posture to the sign is the Hindsight voice. A sympathetic pull quote means move three was not completed
+- pull_quote must express the gap_reframe, not sympathize with the phenomenon. Adversarial posture to the sign is the WhatTheFad? voice. A sympathetic pull quote means move three was not completed
 - implications is required. All three audiences (strategist, creator, researcher) get one paragraph each, written as a directive — what to DO with this insight. The strategist paragraph must point at a positioning move grounded in the gap_reframe, not paraphrase the gap. The creator paragraph must commit to either the within-frame backlash or the exit move as the more interesting bet for durable audience, with reasoning. The researcher paragraph must name a single leading indicator to watch — a specific behavior, signal, or population whose movement will mark the next phase
 - semiotic_stages MUST have exactly 6 entries in order: seed, subculture, crossover, mainstream, parody, revival. Each entry needs signifier (the observable form), signified (what it denotes at that stage), and myth (the connotation that hardens — use "—" only for the seed stage where no myth has accreted yet). The signs MUST MUTATE across stages; copying the same signifier across rows is a bug.
 - opposition_axes MUST have 3–4 entries. Each "values" array is exactly 6 numbers in [-1, 1], one per stage, representing Saussurean drift. Pick axes specific to the phenomenon (not generic filler). The values should tell a story: something meaningful happens between seed and revival.
@@ -4875,7 +4890,7 @@ document.getElementById('graph-export').addEventListener('click', () => {
     canvas.toBlob((pngBlob) => {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(pngBlob);
-      a.download = `hindsight-graph-${Date.now()}.png`;
+      a.download = `whatthefad-graph-${Date.now()}.png`;
       a.click();
       URL.revokeObjectURL(a.href);
     }, 'image/png');
@@ -5814,7 +5829,7 @@ function renderTrendField() {
     node.innerHTML = `<span class="mt-year">'${String(t.y).slice(-2)}</span>${escHtml(t.l)}`;
     // Keyboard path: chips are real buttons, so Tab + Enter still works even
     // though all mouse interaction goes through the per-frame hit-test.
-    node.addEventListener('click', () => openSimulationForTrend(null, t.l));
+    node.addEventListener('click', () => openTrendCard(t.l));
     field.appendChild(node);
     const c = { node, trend: t, x: 0, y: 0, z: 0, w: 120, h: 32,
                 v: 0.75 + Math.random() * 0.5, pop: 1, catchable: false };
@@ -5846,8 +5861,8 @@ function renderTrendField() {
   // Real controls sit at z-index 2 above the field and keep their own clicks.
   landing.addEventListener('click', (e) => {
     if (!hot || landing.classList.contains('hidden')) return;
-    if (e.target.closest('#landing-input-wrap, #landing-controls, #landing-menu-btn, #landing-menu, #landing-logo, #landing-tagline, #landing-hint')) return;
-    openSimulationForTrend(null, hot.trend.l);
+    if (e.target.closest('#landing-input-wrap, #landing-controls, #landing-menu-btn, #landing-menu, #landing-logo, #landing-tagline, #landing-hint, #landing-fads')) return;
+    openTrendCard(hot.trend.l);
   });
 
   const SPEED = 150;  // px/s toward the viewer
@@ -5878,11 +5893,26 @@ function renderTrendField() {
   requestAnimationFrame(tick);
 }
 
-function openSimulationForTrend(trendId, trendName) {
+// Home cards whose fad goes by another name in All fads.
+const CARD_FADS = { 'harlem shake': 'harlem-shake', 'ice bucket': 'ice-bucket', 'dabbing': 'dab', 'nft': 'nft', 'mob wife': 'mob-wife' };
+
+// A home card opens its finished analysis: the dated fad, else this browser's copy or a Library row with the same name.
+// With none of those it starts a new analysis, which opens on analysis.html when it is done.
+async function openTrendCard(name) {
+  const k = name.toLowerCase(), L = window.HINDSIGHT_LINKS || { q: {} };
+  if (!OLD_VIEW) {
+    const key = CARD_FADS[k] || L.q[k];
+    if (key) { window.location.href = 'analysis.html?fad=' + encodeURIComponent(key); return; }
+    if (getAnalyses()[name]) { openAnalysis(name); return; }
+    if (sb) try {
+      const { data } = await sb.from('cultural_events').select('id').eq('question', name).order('id', { ascending: false }).limit(1);
+      if (data && data[0]) { openAnalysis(name, data[0].id); return; }
+    } catch (_) { /* no Library: start a new analysis below */ }
+  }
   document.getElementById('landing').classList.add('hidden');
   document.getElementById('app').classList.add('active');
-  setMode('simulation');
-  submitQuery(trendName);
+  setMode(OLD_VIEW ? 'simulation' : 'analysis');
+  submitQuery(name);
 }
 
 function relativeDate(d) {

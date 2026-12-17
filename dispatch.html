@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hindsight — Dispatch</title>
+<title>WhatTheFad? — Dispatch</title>
 <!-- The question mark as the tab mark: olive tile, cream glyph, the same "?" as the landing cursor. -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%234F5728%22/%3E%3Cg transform=%22translate(2 2) scale(1.143)%22 fill=%22none%22 stroke=%22%23F0EDE2%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M9.5 10.5a4.5 4.5 0 1 1 6.4 4.1c-1.6.8-1.9 1.5-1.9 3.1%22 stroke-width=%222.8%22/%3E%3Ccircle cx=%2214%22 cy=%2221.8%22 r=%221.9%22 fill=%22%23F0EDE2%22 stroke=%22none%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -510,7 +510,7 @@ details.method .method-body strong { color: var(--ink); }
 
 <header class="masthead">
   <div class="masthead-left">
-    <span class="wordmark">Hindsight</span>
+    <span class="wordmark">WhatThe<span class="accent">Fad?</span></span>
     <span class="sep">·</span>
     <span>Dispatch</span>
     <span class="sep">·</span>
@@ -543,7 +543,7 @@ details.method .method-body strong { color: var(--ink); }
       <a href="dispatch.html">← Read another dispatch</a>
     </div>
     <div class="row">
-      <span class="footer-mark">Hindsight · dispatch</span>
+      <span class="footer-mark">WhatThe<span class="accent">Fad?</span> · dispatch</span>
       <span style="color: var(--muted)">Cultural archaeology in plain English.</span>
     </div>
   </div>
@@ -894,7 +894,7 @@ function renderMethod(data) {
     <details class="method">
       <summary>Sources & method</summary>
       <div class="method-body">
-        <p><strong>How this dispatch was built.</strong> Hindsight runs a three-move semiotic analysis: <em>decode the sign</em> (what the trend signals), <em>name the code</em> (the rule set producing it), and <em>expose the gap</em> (the distance between what it promises and what the system actually delivers). The gap is the strategic insight; everything else is supporting evidence.</p>
+        <p><strong>How this dispatch was built.</strong> WhatTheFad? runs a three-move semiotic analysis: <em>decode the sign</em> (what the trend signals), <em>name the code</em> (the rule set producing it), and <em>expose the gap</em> (the distance between what it promises and what the system actually delivers). The gap is the strategic insight; everything else is supporting evidence.</p>
         <p>The reading is grounded against live data from across the social web — Reddit, YouTube, Bluesky, Google Trends, academic citations — plus the analyst's training. When the live grounding fails, the analysis is labeled accordingly.</p>
         ${detectors ? `<p style="margin-top:18px"><strong>Cultural detectors</strong> — works that saw it before the data did.</p><div class="concept-grid">${detectors}</div>` : ''}
         ${conceptHtml ? `<p style="margin-top:18px"><strong>Key concepts in plain English.</strong></p><div class="concept-grid">${conceptHtml}</div>` : ''}
@@ -938,7 +938,7 @@ function renderArticle(question, entry) {
   });
 
   document.getElementById('masthead-date').textContent = filed;
-  document.title = `${deriveHeadline(question, data)} — Hindsight dispatch`;
+  document.title = `${deriveHeadline(question, data)} — WhatTheFad? dispatch`;
   document.getElementById('article-view').classList.remove('hidden');
 }
 
@@ -1080,7 +1080,7 @@ function buildMarkdown(question, entry) {
     if (i.researcher)  lines.push(`- **Researchers:** ${i.researcher}`);
   }
 
-  lines.push('', '---', '', `_From Hindsight — ${window.location.href}_`);
+  lines.push('', '---', '', `_From WhatTheFad? — ${window.location.href}_`);
   return lines.join('\n');
 }
 
