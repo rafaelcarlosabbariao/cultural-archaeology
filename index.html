@@ -5125,7 +5125,7 @@ async function loadLibrary() {
       .from('cultural_events')
       .select('id, question, signal, signal_type, created_at, counter_signal_pct')
       .order('created_at', { ascending: false })
-      .limit(100);
+      .limit(1000);
     if (error) throw error;
     if (!data || !data.length) {
       body.innerHTML = '<div class="live-pane-empty">no saved analyses yet — run one and come back</div>';
